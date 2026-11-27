@@ -10,6 +10,14 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 4. All uploads **public**. English only.
 5. Do not repeat a topic that is already in `log/topics.md` unless there is major new news on it.
 
+## Growth rules (from channel stats, 2026-11-27)
+- **Titles:** frame the hook as a question where it fits (best performer so far: "Two Riemann Hypothesis Proofs in One Day? #shorts", 90 % watched). Keep it factual, no clickbait.
+- **Comments:** every description gets one concrete question for viewers right before the hashtags, as its own line: `💬 <question>? Tell us in the comments.`
+- **Tags:** always 5–10 tags (topic, names, field, `shorts` for Shorts).
+- **Metadata on every upload:** category **Education** (`category_id` "27"), `default_language` "en", `default_audio_language` "en".
+- **Documentary intros:** the first 15 seconds must show the strongest moment or question of the story; the intro chapter ends by ~0:40 at the latest.
+- **Shorts → documentary:** links in Shorts descriptions are not clickable, and the "Related video" field needs YouTube's advanced-feature verification (not available yet). So every Short about a documentary must say at the end, spoken AND on screen, that the full documentary is on the Deep Record channel.
+
 ## 0. Setup (every run)
 ```sh
 # repo: if /home/claude/deep-record-upload is missing, attach it with the add_repo tool
@@ -38,12 +46,13 @@ Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropi
 2. Research deeply (10–20 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
 3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
    - Target **10–12 minutes** = about 1,450–1,750 words of narration, ~6–8 chapters, ~45–60 beats. Last chapter: "Fact Check"/sources beat.
+   - Open with a cold open: the strongest moment/question in the first 15 s; keep the `Intro` chapter under ~40 s.
    - Set `TITLE`, `CHAPTERS`, `GLYPHS`, `TTS_FIX`, `SOURCES`. No on-screen or spoken mention of how it was made.
    - Map beats: `hl` keys must be country names as in `pipeline/mapdata/countries.geojson` (`properties.name`).
 4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 9:30 or > 12:30 min, add/trim beats and rebuild.
    Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
 5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
-6. Three Shorts about the documentary (same spec format, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on Deep Record'`, CTA narration "Watch the full documentary on Deep Record."). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
+6. Three Shorts about the documentary (same spec format, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
 7. Hand off (section C): doc = order 1 (with thumbnail), Shorts = order 2,3,4 with `{DOC_LINK}` in their descriptions.
 8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
 
@@ -56,7 +65,7 @@ Copy files to `out/pending/` in the repo:
  "tags": ["...", "..."], "thumbnail": null, "drive_name": "<DATE> Short - <Topic>"}
 ```
 Doc: `"type": "doc"`, `"thumbnail": "<file>.png"`, `"drive_name": "<DATE> Doku - <Title>"`. Titles ≤ 100 chars, Shorts titles end with `#shorts`.
-Descriptions: 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + 3–6 hashtags. Shorts of the doc (Sunday): they must be about that same day's documentary. Description starts with these two lines:
+Descriptions: 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday): they must be about that same day's documentary. Description starts with these two lines:
 `▶ WATCH THE FULL DOCUMENTARY: <doc title>` then `{DOC_LINK}` on its own line, and repeat `▶ Full documentary: {DOC_LINK}` after the summary text.
 Upload order is strict: the doc (order 1) first, then replace every `{DOC_LINK}` with `https://www.youtube.com/watch?v=<doc video id>`. If the doc upload fails, do NOT upload its Shorts; keep them in pending and report.
 Commit + push. Then verify each raw URL returns 200:
@@ -65,7 +74,7 @@ Commit + push. Then verify each raw URL returns 200:
 ## D. Upload task (daily 12:00)
 1. `git pull`. If `out/pending/` has no .json for today: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
 2. Process files sorted by order. For each (Zapier MCP; always `inspect_zapier_actions` first):
-   - **YouTube** `youtube_upload_video` (selected_api `YouTubeV4CLIAPI`, action `upload_video`): title, description (replace `{DOC_LINK}` with the doc's `play_url` from this run), `video` = raw URL, `thumbnail` = raw URL of png if any, `privacy_status` "public", tags, `made_for_kids` "false", `default_language` "en", `default_audio_language` "en", `notify_subscribers` "true".
+   - **YouTube** `youtube_upload_video` (selected_api `YouTubeV4CLIAPI`, action `upload_video`): title, description (replace `{DOC_LINK}` with the doc's `play_url` from this run), `video` = raw URL, `thumbnail` = raw URL of png if any, `privacy_status` "public", tags, `made_for_kids` "false", `default_language` "en", `default_audio_language` "en", `category_id` "27" (Education), `notify_subscribers` "true".
    - **Drive archive** `google_drive_upload_file` (selected_api `GoogleDriveCLIAPI`, action `file`): `file` = raw URL, `folder` = `1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf` (folder "Deep Record Videos"), `new_name` = drive_name **without** ".mp4" (Drive adds the extension).
    - If an upload fails: retry once; on second failure keep the files in pending and report.
 3. Append `- <DATE> <type>: <title> → <play_url>` to `log/uploads.md`, `git rm` the uploaded files from `out/pending/`, commit + push.
