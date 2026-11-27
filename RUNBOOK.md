@@ -1,0 +1,70 @@
+# Deep Record – Runbook for scheduled runs
+
+Channel: **Deep Record** (YouTube, English, serious tone, mixed topics).
+All times are Europe/Vienna. Every run is a fresh session: follow this file step by step.
+
+## Hard rules (never break)
+1. **Never mention AI, artificial voices, generators, Claude, "automated" or similar in any title, description, tag or on-screen text.** (Topics *about* AI are fine as news, e.g. "AI chip export rules" – just never say how the video was made.)
+2. **No war, armed conflict, terror, disasters, accidents, crime, deaths or other tragedies** as topics. Mix: science, space, tech, economy, health research, environment/climate policy, culture, sports business, politics *only* if non-violent and covered neutrally (both sides, no opinion).
+3. Facts only: every number/claim must be confirmed by at least two independent, reputable sources found today with WebSearch/WebFetch. Write "about"/"~" when sources differ. Put a short "Sources:" line (outlet names) at the end of every description.
+4. All uploads **public**. English only.
+5. Do not repeat a topic that is already in `log/topics.md` unless there is major new news on it.
+
+## 0. Setup (every run)
+```sh
+# repo: if /home/claude/deep-record-upload is missing, attach it with the add_repo tool
+# (owner Xamxis, repo deep-record-upload, access push) and clone it to that path.
+cd /home/claude/deep-record-upload && git pull -q
+sh pipeline/setup.sh        # pip deps + voice model (~350 MB, ~1 min)
+```
+Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropic.com" commit ...`, push with `git -c push.negotiate=true push`.
+
+## A. Daily news Short (Mon–Sat, production task)
+1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", science, tech, economy, space, health…). Pick ONE story following the hard rules. Prefer stories that are big, surprising and easy to explain with 2–4 numbers.
+2. Create `/home/claude/jobs/<DATE>-short/shorts_spec.py` modeled on `pipeline/example_shorts_spec.py`:
+   - `SHORTS = [dict(slug="<DATE>_<topic>", tag="SHORT LABEL · MAX ~32 CHARS", beats=[...])]`
+   - beat visuals: `big` (big, cap) · `facts` (h, items[≤3 short lines], warn=True for red accent) · `quote` (q, who, where) · `cta` (last beat, narration "One big story, every day. Follow Deep Record.")
+   - 4 content beats + cta, total narration ~95–115 words → 40–55 s. Hook in the first sentence.
+   - `CTA_KICKER='DEEP RECORD'`, `CTA_TITLE='ONE STORY.\nEVERY DAY.'`, `CTA_SUB='A new story every day'`
+   - `GLYPHS` = 6–8 short numbers/words from the story (background decoration).
+   - `TTS_FIX` for names/abbreviations the voice may mispronounce; `CAPFIX` = (spoken words, caption digits) pairs so captions show digits.
+3. Render: `WORK=<job> python3 pipeline/music.py && WORK=<job> python3 pipeline/shorts.py`
+   Output: `<job>/shorts/Deep_Record_<slug>.mp4`. Look at the `chk_0_*.png` frames (Read tool) – fix overflow/typos and re-render if needed.
+4. Hand off to the upload task: see section C (type `short`, order 1).
+5. Append to `log/topics.md`: `- <DATE> short: <one-line topic> (<main numbers>)`. Commit + push.
+
+## B. Sunday documentary + 3 Shorts (production task)
+1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the most interesting story of the week (hard rules apply). It may be one of the week's Shorts topics if it is the best one.
+2. Research deeply (10–20 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
+3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
+   - Target **10–12 minutes** = about 1,450–1,750 words of narration, ~6–8 chapters, ~45–60 beats. Last chapter: "Fact Check"/sources beat.
+   - Set `TITLE`, `CHAPTERS`, `GLYPHS`, `TTS_FIX`, `SOURCES`. No on-screen or spoken mention of how it was made.
+   - Map beats: `hl` keys must be country names as in `pipeline/mapdata/countries.geojson` (`properties.name`).
+4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 9:30 or > 12:30 min, add/trim beats and rebuild.
+   Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
+5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
+6. Three Shorts about the documentary (same spec format, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on Deep Record'`, CTA narration "Watch the full documentary on Deep Record."). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
+7. Hand off (section C): doc = order 1 (with thumbnail), Shorts = order 2,3,4 with `{DOC_LINK}` in their descriptions.
+8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
+
+## C. Hand-off format (production → upload)
+Copy files to `out/pending/` in the repo:
+- `<DATE>_<order>_<slug>.mp4` (+ optional `<DATE>_<order>_<slug>.png` thumbnail, < 2 MB)
+- `<DATE>_<order>_<slug>.json`:
+```json
+{"type": "short", "title": "... #shorts", "description": "...\n\nSources: ...\n\n#Tag #Tag",
+ "tags": ["...", "..."], "thumbnail": null, "drive_name": "<DATE> Short - <Topic>"}
+```
+Doc: `"type": "doc"`, `"thumbnail": "<file>.png"`, `"drive_name": "<DATE> Doku - <Title>"`. Titles ≤ 100 chars, Shorts titles end with `#shorts`.
+Descriptions: 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + 3–6 hashtags. Shorts of the doc: first line `Full documentary: {DOC_LINK}`.
+Commit + push. Then verify each raw URL returns 200:
+`curl -sI https://raw.githubusercontent.com/Xamxis/deep-record-upload/main/out/pending/<file> | head -1`
+
+## D. Upload task (daily 12:00)
+1. `git pull`. If `out/pending/` has no .json for today: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
+2. Process files sorted by order. For each (Zapier MCP; always `inspect_zapier_actions` first):
+   - **YouTube** `youtube_upload_video` (selected_api `YouTubeV4CLIAPI`, action `upload_video`): title, description (replace `{DOC_LINK}` with the doc's `play_url` from this run), `video` = raw URL, `thumbnail` = raw URL of png if any, `privacy_status` "public", tags, `made_for_kids` "false", `default_language` "en", `default_audio_language` "en", `notify_subscribers` "true".
+   - **Drive archive** `google_drive_upload_file` (selected_api `GoogleDriveCLIAPI`, action `file`): `file` = raw URL, `folder` = `1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf` (folder "Deep Record Videos"), `new_name` = drive_name **without** ".mp4" (Drive adds the extension).
+   - If an upload fails: retry once; on second failure keep the files in pending and report.
+3. Append `- <DATE> <type>: <title> → <play_url>` to `log/uploads.md`, `git rm` the uploaded files from `out/pending/`, commit + push.
+4. Send the user a short German message (SendUserMessage): what went online + YouTube links + Drive folder link https://drive.google.com/drive/folders/1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf
