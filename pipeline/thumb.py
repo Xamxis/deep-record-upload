@@ -30,7 +30,7 @@ def sh(xy, txt, f, fill, blur=8):
     s = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(s).text((xy[0] + 5, xy[1] + 7), txt, font=f, fill=(0, 0, 0, 220))
     img.alpha_composite(s.filter(ImageFilter.GaussianBlur(blur))); ImageDraw.Draw(img).text(xy, txt, font=f, fill=fill)
 d = ImageDraw.Draw(img)
-f = font('bold', 30); t = 'DEEP RECORD'; tw = d.textlength(t, font=f)
+f = font('bold', 30); t = getattr(R.script, 'BRAND', 'DEEP RECORD'); tw = d.textlength(t, font=f)
 d.rounded_rectangle([50, 40, 50 + tw + 40, 94], radius=27, fill=AMBER); d.text((70, 47), t, font=f, fill=INK)
 maxw = 1180 if not hl else 760
 sh((44, 110), big, R.fit_font(big, 'black', 210, maxw), WHITE)

@@ -60,7 +60,7 @@ def background(ch):
     # header (drawn on overlay so alpha blends)
     d3 = ImageDraw.Draw(lay)
     name = script.CHAPTERS[ch].upper()
-    label = ('INTRO' if ch == 0 else f'CH {ch:02d}  ·  {name}')
+    label = (getattr(script, 'INTRO_LABEL', 'INTRO') if ch == 0 else f"{getattr(script, 'CH_LABEL', 'CH')} {ch:02d}  ·  {name}")
     d3.ellipse([70, 62, 86, 78], fill=AMBER)
     d3.text((102, 54), label, font=font('semi', 26), fill=(220, 224, 236))
     t = script.TITLE
@@ -323,7 +323,7 @@ def layout(v, dur):
         E.append(El(base_im, MX, MY, 0.1, rise=0))
         E.append(El(hl_im, MX, MY, 0.7, rise=0))
         for j, (name, lx, ly) in enumerate(labels):
-            el, _ = text_el(name, font('bold', 30), WHITE, lx, ly, 1.0 + 0.2 * j, align='center')
+            el, _ = text_el(getattr(script, 'MAP_NAMES', {}).get(name, name), font('bold', 30), WHITE, lx, ly, 1.0 + 0.2 * j, align='center')
             E.append(el)
         el, _ = text_el(v['cap'], font('med', 40), WHITE, W / 2, 925, 0.5, align='center', maxw=1700)
         E.append(el)

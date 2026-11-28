@@ -36,7 +36,7 @@ def background(seed, tag):
                fill=(255, 255, 255, rnd.randint(10, 16)))
     # header
     d.ellipse([60, 132, 76, 148], fill=AMBER)
-    d.text((92, 124), 'DEEP RECORD', font=font('bold', 30), fill=(235, 238, 248, 255))
+    d.text((92, 124), getattr(SPEC, 'BRAND', 'DEEP RECORD'), font=font('bold', 30), fill=(235, 238, 248, 255))
     f = font('bold', 34)
     tw = d.textlength(tag, font=f)
     d.rounded_rectangle([60, 190, 60 + tw + 48, 190 + 62], radius=31, fill=AMBER + (255,))
@@ -118,10 +118,10 @@ def blit(fr, arr, y):
 
 # ---------------- build ----------------
 def main():
-    from kokoro_onnx import Kokoro
-    k = Kokoro('/home/claude/tts/kokoro-v1.0.onnx', '/home/claude/tts/voices-v1.0.bin')
+    import voice as VOICE
+    synth = VOICE.make(getattr(SPEC, 'LANG', 'en'))
     def fix(t):
-        for a, b in sorted(script.TTS_FIX.items(), key=lambda x: -len(x[0])):
+        for a, b in sorted(getattr(script, 'TTS_FIX', {}).items(), key=lambda x: -len(x[0])):
             t = t.replace(a, b)
         return t
     os.makedirs(WORK + '/shorts', exist_ok=True)
@@ -136,8 +136,7 @@ def main():
         for bi, (v, txt) in enumerate(S['beats']):
             bstart = t
             for sent in re.split(r'(?<=[.!?])\s+', txt):
-                a, _ = k.create(fix(sent), voice='af_heart', speed=1.06, lang='en-us')
-                a = a.astype(np.float32); d = len(a) / SR
+                a = synth(fix(sent), getattr(SPEC, 'SPEED', 1.06)); d = len(a) / SR
                 cs = chunks(capfix(sent)); tot = sum(len(c) for c in cs); ct = t
                 for c in cs:
                     cd = d * len(c) / tot; caps.append((c, ct, ct + cd)); ct += cd
