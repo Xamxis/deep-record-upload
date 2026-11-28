@@ -4,3 +4,4 @@
 - 2026-11-27 short: Trump, Putin and Xi at One Table for the First Time #shorts → https://www.youtube.com/watch?v=PgCe18uzx2k
 - 2026-11-27 short: From Venezuela to Greenland: America First in 2026 #shorts → https://www.youtube.com/watch?v=QGPbz3Z7V_M
 - 2026-11-27 short: One Strait, a Fifth of the World's Oil #shorts → https://www.youtube.com/watch?v=GS7b2oljriM
+- 2026-11-28 short: Why Did It Take 8 Years to Reach Mercury? #shorts → https://www.youtube.com/watch?v=zl9XjoHZagQ
