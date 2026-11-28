@@ -52,7 +52,10 @@ Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropi
    - Tags: include the exact names people search for (person, project, place, organisation).
    - Never mention AI, artificial voices or automation in title, description, tags or on-screen text when it refers to how the video was made.
 
-## A. Daily news Short (Mon–Sat, production task)
+## A. Daily news Shorts (Mon–Sat, two per day, production task)
+Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2 at ~18:00 (Europe/Vienna). Each slot has its own production run (slot 1 ~10:00, slot 2 ~15:30) and its own upload run.
+- Slot 1 uses hand-off order `1`, slot 2 uses order `2` (file names `<DATE>_<order>_<slug>.*`, job dir `/home/claude/jobs/<DATE>-short<slot>/`).
+- Slot 2 must pick a **different story** than slot 1: `git pull` first and read today's line(s) in `log/topics.md`; never repeat today's topic or a close variant.
 1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", science, tech, economy, space, health…). Pick ONE story following the hard rules and the style rules in section S (twist/tension, actively searched today, easy to explain with 2–4 numbers).
 2. Create `/home/claude/jobs/<DATE>-short/shorts_spec.py` modeled on `pipeline/example_shorts_spec.py`:
    - `SHORTS = [dict(slug="<DATE>_<topic>", tag="CURIOSITY QUESTION · MAX ~32 CHARS", beats=[...])]`
@@ -63,8 +66,8 @@ Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropi
    - `TTS_FIX` for names/abbreviations the voice may mispronounce; `CAPFIX` = (spoken words, caption digits) pairs so captions show digits.
 3. Render: `WORK=<job> python3 pipeline/music.py && WORK=<job> python3 pipeline/shorts.py`
    Output: `<job>/shorts/Deep_Record_<slug>.mp4`. Look at the `chk_0_*.png` frames (Read tool) – fix overflow/typos and re-render if needed.
-4. Hand off to the upload task: see section C (type `short`, order 1).
-5. Append to `log/topics.md`: `- <DATE> short: <one-line topic> (<main numbers>)`. Commit + push.
+4. Hand off to the upload task: see section C (type `short`, order = slot number).
+5. Append to `log/topics.md`: `- <DATE> short<slot>: <one-line topic> (<main numbers>)`. Commit + push.
 
 ## B. Sunday documentary + 3 Shorts (production task)
 1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the most interesting story of the week (hard rules apply). It may be one of the week's Shorts topics if it is the best one.
@@ -96,8 +99,8 @@ Upload order is strict: the doc (order 1) first, then replace every `{DOC_LINK}`
 Commit + push. Then verify each raw URL returns 200:
 `curl -sI https://raw.githubusercontent.com/Xamxis/deep-record-upload/main/out/pending/<file> | head -1`
 
-## D. Upload task (daily 12:00)
-1. `git pull`. If `out/pending/` has no .json for today: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
+## D. Upload task (Mon–Sat ~12:00 and ~18:00; Sunday inside the production run)
+1. `git pull`. Upload every pending .json for today that is not yet in `log/uploads.md` (the 12:00 run normally finds slot 1, the 18:00 run slot 2). If there is none: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
 2. Process files sorted by order. For each (Zapier MCP; always `inspect_zapier_actions` first):
    - **YouTube** `youtube_upload_video` (selected_api `YouTubeV4CLIAPI`, action `upload_video`): title, description (replace `{DOC_LINK}` with the doc's `play_url` from this run), `video` = raw URL, `thumbnail` = raw URL of png if any, `privacy_status` "public", tags, `made_for_kids` "false", `default_language` "en", `default_audio_language` "en", `category_id` "27" (Education), `notify_subscribers` "true".
    - **Drive archive** `google_drive_upload_file` (selected_api `GoogleDriveCLIAPI`, action `file`): `file` = raw URL, `folder` = `1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf` (folder "Deep Record Videos"), `new_name` = drive_name **without** ".mp4" (Drive adds the extension).
