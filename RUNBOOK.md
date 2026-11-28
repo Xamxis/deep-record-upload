@@ -18,6 +18,13 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 - **Documentary intros:** the first 15 seconds must show the strongest moment or question of the story; the intro chapter ends by ~0:40 at the latest.
 - **Shorts → documentary:** links in Shorts descriptions are not clickable, and the "Related video" field needs YouTube's advanced-feature verification (not available yet). So every Short about a documentary must say at the end, spoken AND on screen, that the full documentary is on the Deep Record channel.
 
+## Short style (mandatory for EVERY Short, daily and Sunday)
+1. TOPIC: a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people actively search for today. Hard rules still apply.
+2. HOOK (first 1–2 s): beat 1 is always `big` with ONE huge number (year, count, price, distance). The `tag` pill is a short curiosity question or contrast, max ~32 chars (e.g. "TWO RIEMANN PROOFS IN ONE DAY?", "167 YEARS. THEN 8 HOURS."). The first spoken sentence explains why the number matters and creates tension. No intro, no greeting, no channel name.
+3. ARC in 4 content beats: (1) big number + why it matters, (2) what happened (date, who, key fact), (3) the twist (rival, catch, reaction, unexpected detail), (4) status now (`warn=True`, what is still open). Then the CTA beat.
+4. FORMAT: 38–48 s total (~90–110 spoken words), short sentences. `facts` beats: short heading ("November 20, 2026", "Hours later", "The catch", "Status") and max 3 items of max ~6 words. Captions show digits (CAPFIX).
+5. METADATA: title = the curiosity question or most surprising fact, max ~60 chars, ending with "#shorts". Description: 2–3 sentences, "Sources: …", 3–5 hashtags incl. the main search keyword. Tags: exact names people search for (person, project, place, organisation).
+
 ## 0. Setup (every run)
 ```sh
 # repo: if /home/claude/deep-record-upload is missing, attach it with the add_repo tool
