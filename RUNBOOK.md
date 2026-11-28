@@ -24,15 +24,40 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 # (owner Xamxis, repo deep-record-upload, access push) and clone it to that path.
 cd /home/claude/deep-record-upload && git pull -q
 sh pipeline/setup.sh        # pip deps + voice model (~350 MB, ~1 min)
+# If fonts from pipeline/render.py are missing (CrimsonText-Italic.ttf, DejaVuMathTeXGyre.ttf),
+# symlink them at those exact paths to LiberationSerif-Italic.ttf / DejaVuSans.ttf before rendering.
 ```
 Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropic.com" commit ...`, push with `git -c push.negotiate=true push`.
 
+## S. Style rules for EVERY Deep Record Short (daily and Sunday; these override anything below that conflicts)
+1. **Topic:** a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people are actively searching for today. Hard rule 2 still applies (no war, terror, disaster, crime, death or tragedy).
+2. **Hook (first 1–2 s):**
+   - Beat 1 is always a `big` visual: ONE huge number (a year, a count, a price, a distance) that makes people curious.
+   - `tag` (pill at the top) = a short curiosity question or contrast, max ~32 chars, e.g. "TWO RIEMANN PROOFS IN ONE DAY?", "1 MILLION SATELLITES?", "167 YEARS. THEN 8 HOURS."
+   - The first spoken sentence explains why that number matters and creates tension. No intro, no greeting, no channel name.
+3. **Story arc, 4 content beats:**
+   - Beat 1: the big number + why it matters (the setup / how long or how big)
+   - Beat 2: what happened (date, who, the key fact)
+   - Beat 3: the twist (a rival, a catch, a reaction, an unexpected detail)
+   - Beat 4: the status right now (`warn=True`, red accent), what is still open
+   - Then the CTA beat.
+4. **Format:**
+   - Total length 38–48 s (about 90–110 spoken words). Short sentences.
+   - `facts` beats: a short heading (date, "Hours later", "The catch", "Status") and max 3 items, each max ~6 words.
+   - Captions show digits, not words (use `CAPFIX`).
+   - Every number must be confirmed by two reputable sources.
+5. **Metadata:**
+   - Title: the curiosity question or the most surprising fact, max ~60 chars, ending with "#shorts".
+   - Description: 2–3 sentences, then "Sources: …", then 3–5 hashtags incl. the main search keyword of the topic. (Sunday doc Shorts additionally keep the documentary link lines from section C.)
+   - Tags: include the exact names people search for (person, project, place, organisation).
+   - Never mention AI, artificial voices or automation in title, description, tags or on-screen text when it refers to how the video was made.
+
 ## A. Daily news Short (Mon–Sat, production task)
-1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", science, tech, economy, space, health…). Pick ONE story following the hard rules. Prefer stories that are big, surprising and easy to explain with 2–4 numbers.
+1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", science, tech, economy, space, health…). Pick ONE story following the hard rules and the style rules in section S (twist/tension, actively searched today, easy to explain with 2–4 numbers).
 2. Create `/home/claude/jobs/<DATE>-short/shorts_spec.py` modeled on `pipeline/example_shorts_spec.py`:
-   - `SHORTS = [dict(slug="<DATE>_<topic>", tag="SHORT LABEL · MAX ~32 CHARS", beats=[...])]`
+   - `SHORTS = [dict(slug="<DATE>_<topic>", tag="CURIOSITY QUESTION · MAX ~32 CHARS", beats=[...])]`
    - beat visuals: `big` (big, cap) · `facts` (h, items[≤3 short lines], warn=True for red accent) · `quote` (q, who, where) · `cta` (last beat, narration "One big story, every day. Follow Deep Record.")
-   - 4 content beats + cta, total narration ~95–115 words → 40–55 s. Hook in the first sentence.
+   - 4 content beats + cta following the arc in section S (beat 1 = `big` number, beat 4 = status with `warn=True`), total narration ~90–110 words → 38–48 s.
    - `CTA_KICKER='DEEP RECORD'`, `CTA_TITLE='ONE STORY.\nEVERY DAY.'`, `CTA_SUB='A new story every day'`
    - `GLYPHS` = 6–8 short numbers/words from the story (background decoration).
    - `TTS_FIX` for names/abbreviations the voice may mispronounce; `CAPFIX` = (spoken words, caption digits) pairs so captions show digits.
@@ -52,7 +77,7 @@ Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropi
 4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 9:30 or > 12:30 min, add/trim beats and rebuild.
    Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
 5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
-6. Three Shorts about the documentary (same spec format, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
+6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
 7. Hand off (section C): doc = order 1 (with thumbnail), Shorts = order 2,3,4 with `{DOC_LINK}` in their descriptions.
 8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
 
@@ -65,7 +90,7 @@ Copy files to `out/pending/` in the repo:
  "tags": ["...", "..."], "thumbnail": null, "drive_name": "<DATE> Short - <Topic>"}
 ```
 Doc: `"type": "doc"`, `"thumbnail": "<file>.png"`, `"drive_name": "<DATE> Doku - <Title>"`. Titles ≤ 100 chars, Shorts titles end with `#shorts`.
-Descriptions: 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday): they must be about that same day's documentary. Description starts with these two lines:
+Descriptions: Shorts follow section S (2–3 sentences); docs 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday): they must be about that same day's documentary. Description starts with these two lines:
 `▶ WATCH THE FULL DOCUMENTARY: <doc title>` then `{DOC_LINK}` on its own line, and repeat `▶ Full documentary: {DOC_LINK}` after the summary text.
 Upload order is strict: the doc (order 1) first, then replace every `{DOC_LINK}` with `https://www.youtube.com/watch?v=<doc video id>`. If the doc upload fails, do NOT upload its Shorts; keep them in pending and report.
 Commit + push. Then verify each raw URL returns 200:
