@@ -80,11 +80,11 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the most interesting story of the week (hard rules apply). It may be one of the week's Shorts topics if it is the best one.
 2. Research deeply (20–30 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
 3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
-   - Target **20–30 minutes** (aim ~25) = about 2,900–4,300 words of narration, ~12–16 chapters, ~90–130 beats. Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
+   - Length **15–30 minutes, chosen by the topic**: as long as the story has real, sourced substance, never padded (rough guide: 15 min ≈ 2,200 words / ~9–11 chapters / ~70 beats; 30 min ≈ 4,300 words / ~16 chapters / ~130 beats). Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
    - Open with a cold open: the strongest moment/question in the first 15 s; keep the `Intro` chapter under ~40 s.
    - Set `TITLE`, `CHAPTERS`, `GLYPHS`, `TTS_FIX`, `SOURCES`. No on-screen or spoken mention of how it was made.
    - Map beats: `hl` keys must be country names as in `pipeline/mapdata/countries.geojson` (`properties.name`).
-4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 20:00 or > 30:00 min, add/trim beats and rebuild.
+4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 15:00 or > 30:00 min, add/trim beats and rebuild.
    Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
 5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
 6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
