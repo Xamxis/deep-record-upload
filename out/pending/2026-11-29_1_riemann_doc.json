@@ -1,0 +1,19 @@
+{
+ "type": "doc",
+ "title": "Riemann Hypothesis Proved After 167 Years? The Proof No Human Has Read",
+ "description": "For 167 years, the Riemann hypothesis was the most famous unsolved problem in mathematics. On November 20, 2026, mathematician Levent Alpöge released a proof found working with Anthropic's model Claude: about 17 million lines of Lean code, certified one day later by the Lean FRO and the Mathlib Initiative. This documentary explains what Riemann asked in 1859, why it matters for prime numbers, how a proof no human has read was checked, the human rival proof posted the same day, and what is still open, from a readable write-up to the $1 million Clay prize.\n\n0:00 Intro\n0:36 The 1859 Question\n1:55 Why Primes Matter\n3:42 167 Years of Trying\n5:14 November 20\n6:48 Checking the Proof\n8:31 The Human Rival\n9:40 What It Means\n11:06 Fact Check\n\nSources: Scientific American, Quanta Magazine, The Next Web, ScienceBank, The Cryptonomist, Observatorio Blockchain, OfficeChai, Latent Space, Wikipedia, Clay Mathematics Institute.\n\n💬 Is a proof true if no human can read it yet? Tell us in the comments.\n\n#RiemannHypothesis #Mathematics #PrimeNumbers #Lean #MillenniumPrize #Documentary",
+ "tags": [
+  "Riemann hypothesis",
+  "Riemann hypothesis proof",
+  "Levent Alpöge",
+  "Lean proof",
+  "Mathlib",
+  "prime numbers",
+  "Millennium Prize",
+  "Clay Mathematics Institute",
+  "mathematics documentary",
+  "Bernhard Riemann"
+ ],
+ "thumbnail": "2026-11-29_1_riemann_doc.png",
+ "drive_name": "2026-11-29 Doku - The Riemann Proof"
+}

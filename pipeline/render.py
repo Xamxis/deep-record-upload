@@ -352,9 +352,10 @@ def layout(v, dur):
             el, hh = text_el(s, font('reg', 28), (215, 220, 236), 150, y, 0.3 + i * 0.12, maxw=1620)
             E.append(el)
             y += hh + 6
-        el, _ = text_el('Narration: computer-generated voice · Made with Claude (Anthropic), a company in this story · Facts as of Nov 21, 2026',
-                        font('med', 26), AMBER, 150, 950, 1.5, maxw=1620)
-        E.append(el)
+        note = getattr(script, 'SOURCES_NOTE', '')
+        if note:
+            el, _ = text_el(note, font('med', 26), AMBER, 150, 950, 1.5, maxw=1620)
+            E.append(el)
     return E
 
 def ease(t):
