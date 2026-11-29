@@ -76,20 +76,21 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 4. Hand off to the upload task: see section C (type `short`, order = slot number).
 5. Append to `log/topics.md`: `- <DATE> short<slot>: <one-line topic> (<main numbers>)`. Commit + push.
 
-## B. Sunday documentary + 3 Shorts (production task)
+## B. Sunday documentary + 3 Shorts (production task, ~8:00; upload at 12:00 by a separate run)
 1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the most interesting story of the week (hard rules apply). It may be one of the week's Shorts topics if it is the best one.
-2. Research deeply (10–20 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
+2. Research deeply (20–30 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
 3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
-   - Target **10–12 minutes** = about 1,450–1,750 words of narration, ~6–8 chapters, ~45–60 beats. Last chapter: "Fact Check"/sources beat.
+   - Target **20–30 minutes** (aim ~25) = about 2,900–4,300 words of narration, ~12–16 chapters, ~90–130 beats. Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
    - Open with a cold open: the strongest moment/question in the first 15 s; keep the `Intro` chapter under ~40 s.
    - Set `TITLE`, `CHAPTERS`, `GLYPHS`, `TTS_FIX`, `SOURCES`. No on-screen or spoken mention of how it was made.
    - Map beats: `hl` keys must be country names as in `pipeline/mapdata/countries.geojson` (`properties.name`).
-4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 9:30 or > 12:30 min, add/trim beats and rebuild.
+4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 20:00 or > 30:00 min, add/trim beats and rebuild.
    Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
 5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
 6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
 7. Hand off (section C): doc = order 1 (with thumbnail), Shorts = order 2,3,4 with `{DOC_LINK}` in their descriptions.
 8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
+9. Do NOT upload in the production run. The Sunday upload run at ~12:00 publishes the doc first, then the 3 Shorts with the doc link. Fallback only: if the production finishes after 12:05 and today's doc is not yet in `log/uploads.md`, do section D yourself right away.
 
 ## C. Hand-off format (production → upload)
 Copy files to `out/pending/` in the repo:
@@ -106,7 +107,7 @@ Upload order is strict: the doc (order 1) first, then replace every `{DOC_LINK}`
 Commit + push. Then verify each raw URL returns 200:
 `curl -sI https://raw.githubusercontent.com/Xamxis/deep-record-upload/main/out/pending/<file> | head -1`
 
-## D. Upload task (Mon–Sat ~12:00 and ~18:00; Sunday inside the production run)
+## D. Upload task (Mon–Sat ~12:00 and ~18:00; Sunday ~12:00)
 1. `git pull`. Upload every pending .json for today that is not yet in `log/uploads.md` (the 12:00 run normally finds slot 1, the 18:00 run slot 2). If there is none: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
 2. Process files sorted by order. For each (Zapier MCP; always `inspect_zapier_actions` first):
    - **YouTube** `youtube_upload_video` (selected_api `YouTubeV4CLIAPI`, action `upload_video`): title, description (replace `{DOC_LINK}` with the doc's `play_url` from this run), `video` = raw URL, `thumbnail` = raw URL of png if any, `privacy_status` "public", tags, `made_for_kids` "false", `default_language` "en", `default_audio_language` "en", `category_id` "27" (Education), `notify_subscribers` "true".
