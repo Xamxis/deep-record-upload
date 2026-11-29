@@ -6,3 +6,7 @@
 - 2026-11-27 short: One Strait, a Fifth of the World's Oil #shorts → https://www.youtube.com/watch?v=GS7b2oljriM
 - 2026-11-28 short: Why Did It Take 8 Years to Reach Mercury? #shorts → https://www.youtube.com/watch?v=zl9XjoHZagQ
 - 2026-11-28 short: $13.1 Billion in One Day: A New Black Friday Record? #shorts → https://www.youtube.com/watch?v=JaMitj_1zBY
+- 2026-11-29 doc: Riemann Hypothesis Proved After 167 Years? The Proof No Human Has Read → https://www.youtube.com/watch?v=kO-UUUOvxNY
+- 2026-11-29 short: 167 Years, Then a Proof Nobody Can Read? #shorts → https://www.youtube.com/watch?v=UBy_f5gc4SA
+- 2026-11-29 short: Who Checks a 17-Million-Line Math Proof? #shorts → https://www.youtube.com/watch?v=Tualozcv4gI
+- 2026-11-29 short: Riemann Proved, But the $1M Prize Not Paid? #shorts → https://www.youtube.com/watch?v=TiFo8q0HhYc
