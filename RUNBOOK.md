@@ -5,7 +5,7 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 
 ## Hard rules (never break)
 1. **Never mention AI, artificial voices, generators, Claude, "automated" or similar in any title, description, tag or on-screen text.** (Topics *about* AI are fine as news, e.g. "AI chip export rules" – just never say how the video was made.)
-2. **No war, armed conflict, terror, disasters, accidents, crime, deaths or other tragedies** as topics. Mix: science, space, tech, economy, health research, environment/climate policy, culture, sports business, politics *only* if non-violent and covered neutrally (both sides, no opinion).
+2. **War, armed conflict, terror, disasters, crime and other tragedies only when they are REALLY important** (decision Timon 2026-11-30, for docs AND Shorts): a top world story that major outlets on several continents lead with, that the whole world talks about and that has lasting global consequences. Everyday crime, single accidents, local disasters or "shocking" stories stay forbidden. When covered: strictly factual and neutral (all sides, no opinion, no speculation on casualty numbers – use official/agency figures with source), respectful, no sensational wording, no graphic images of victims, injured or dead people. Normal mix otherwise: science, space, tech, economy, health research, environment/climate policy, culture, sports business, politics covered neutrally (both sides, no opinion).
 3. Facts only: every number/claim must be confirmed by at least two independent, reputable sources found today with WebSearch/WebFetch. Write "about"/"~" when sources differ. Put a short "Sources:" line (outlet names) at the end of every description.
 4. All uploads **public**. English only.
 5. Do not repeat a topic that is already in `log/topics.md` unless there is major new news on it.
@@ -19,7 +19,7 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 - **Shorts → documentary:** links in Shorts descriptions are not clickable. The doc hint is shown ON SCREEN only (CTA card at the end); it is NOT spoken – the narration ends with the loop sentence (Short style rule 8). The user sets the documentary as "Related video" on each Sunday Short by hand in YouTube Studio (section D reminds them).
 
 ## Short style (mandatory for EVERY Short, daily and Sunday)
-1. TOPIC: a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people actively search for today. Hard rules still apply.
+1. TOPIC: a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people actively search for today. Hard rules still apply (hard rule 2: war/tragedy only if really important).
 2. HOOK (first 1–2 s): beat 1 is always `big` with ONE huge number (year, count, price, distance). The `tag` pill is a short curiosity question or contrast, max ~32 chars (e.g. "TWO RIEMANN PROOFS IN ONE DAY?", "167 YEARS. THEN 8 HOURS."). The first spoken sentence (≤ 12 words) already contains the conflict or surprise. No intro, no greeting, no channel name.
 3. ARC in 4 content beats: (1) big number + why it matters, (2) what happened (date, who, key fact), (3) the twist (rival, catch, reaction, unexpected detail), (4) status now (`warn=True`, what is still open). Then the CTA beat (no spoken "follow" line, see rule 8).
 4. FORMAT: 30–45 s total (~75–100 spoken words), short sentences. `facts` beats: short heading ("November 20, 2026", "Hours later", "The catch", "Status") and max 3 items of max ~6 words. Captions show digits (CAPFIX).
@@ -47,7 +47,7 @@ sh pipeline/setup.sh        # pip deps + voice model (~350 MB, ~1 min)
 Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropic.com" commit ...`, push with `git -c push.negotiate=true push`.
 
 ## S. Style rules for EVERY Deep Record Short (daily and Sunday; these override anything below that conflicts – but the "Retention rules" above override section S)
-1. **Topic:** a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people are actively searching for today. Hard rule 2 still applies (no war, terror, disaster, crime, death or tragedy).
+1. **Topic:** a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people are actively searching for today. Hard rule 2 still applies (war, terror, disaster, crime or tragedy only if REALLY important, then strictly neutral and respectful).
 2. **Hook (first 1–2 s):**
    - Beat 1 is always a `big` visual: ONE huge number (a year, a count, a price, a distance) that makes people curious.
    - `tag` (pill at the top) = a short curiosity question or contrast, max ~32 chars, e.g. "TWO RIEMANN PROOFS IN ONE DAY?", "1 MILLION SATELLITES?", "167 YEARS. THEN 8 HOURS."
@@ -79,7 +79,7 @@ Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropi
      ```
      Wikimedia's API is heavily rate-limited (the script waits automatically): plan ~4–6 searches per Short, search in English with the concrete subject (person, spacecraft, building, place, organisation). NASA (`nasa`) is best for space, Earth and science pictures.
    - The photo must show the real subject (the person, object, place or organisation of the story). If it is an older or similar picture (e.g. an earlier launch of the same rocket), the on-screen text must not claim it is the new event; in a `photo` beat add "(archive)" to the label.
-   - No photos of private persons, children or accidents; no pictures whose main content is someone else's logo or artwork.
+   - No photos of private persons, children, accidents or victims (no injured or dead people, no graphic destruction close-ups); no pictures whose main content is someone else's logo or artwork.
    - The description MUST contain the `Images: ...` line (output of `images.py credits`) directly before the `Sources:` line – this credit is required by the CC BY / CC BY-SA licenses.
    - If no fitting licensed photo exists for a beat, leave that beat without `img` (the old graphic background is used). Never skip the license check.
 
@@ -87,6 +87,7 @@ Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropi
 Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2 at ~18:00 (Europe/Vienna). Each slot has its own production run (slot 1 ~10:00, slot 2 ~15:30) and its own upload run.
 - Slot 1 uses hand-off order `1`, slot 2 uses order `2` (file names `<DATE>_<order>_<slug>.*`, job dir `/home/claude/jobs/<DATE>-short<slot>/`).
 - Slot 2 must pick a **different story** than slot 1: `git pull` first and read today's line(s) in `log/topics.md`; never repeat today's topic or a close variant.
+- **Slot 2 skip rule (extra doc day, section E):** before anything else, `git pull` and read `log/extra_docs.md`. If it has a line for today with status `PLANNED` or `DONE`, do NOT make a slot-2 Short: stop quietly (no message). Only if there is no line for today, or today's line says `FAILED`, make slot 2 as usual.
 1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", science, tech, economy, space, health…). Pick ONE story following the hard rules and the style rules in section S (twist/tension, actively searched today, easy to explain with 2–4 numbers).
 2. Create `/home/claude/jobs/<DATE>-short/shorts_spec.py` modeled on `pipeline/example_shorts_spec.py`:
    - `SHORTS = [dict(slug="<DATE>_<topic>", tag="CURIOSITY QUESTION · MAX ~32 CHARS", beats=[...])]`
@@ -102,7 +103,11 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 5. Append to `log/topics.md`: `- <DATE> short<slot>: <one-line topic> (<main numbers>)`. Commit + push.
 
 ## B. Sunday documentary + 3 Shorts (production task, ~8:00; upload at 12:00 by a separate run)
-1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the most interesting story of the week (hard rules apply). It may be one of the week's Shorts topics if it is the best one.
+1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the topic by these criteria (decision Timon 2026-11-30), ALL of them should hold:
+   - **long debated:** a topic that has been discussed for a long time and will keep being discussed (not a one-day story),
+   - **talked about right now:** it is in the news and in conversations this week (big coverage, trending searches, many comments/discussions online),
+   - **world interest:** it matters to people in many countries, not only one local audience.
+   Hard rules apply (war/tragedy allowed only if really important, see hard rule 2). It may be one of the week's Shorts topics if it is the best one. If this week's extra doc (section E) already covered a topic, pick a different one unless there is major new news.
 2. Research deeply (20–30 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
 3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
    - Length **10–30 minutes, chosen by the topic**: as long as the story has real, sourced substance, never padded (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats; 15 min ≈ 2,200 words / ~9–11 chapters / ~70 beats; 30 min ≈ 4,300 words / ~16 chapters / ~130 beats). Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
@@ -119,6 +124,26 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
 9. Do NOT upload in the production run. The Sunday upload run at ~12:00 publishes the doc first, then the 3 Shorts with the doc link. Fallback only: if the production finishes after 12:05 and today's doc is not yet in `log/uploads.md`, do section D yourself right away.
 
+## E. Extra documentary for a really big topic (Mon–Sat check at ~12:00, max ONCE per week)
+A separate run checks Mon–Sat at ~12:00 whether a REALLY big topic is dominating the world right now. If yes, it makes a short documentary (max 10 min) + 3 Shorts about it, which go online at ~18:00 **instead of** the normal slot-2 Short. The 12:00 Short of that day stays. The Sunday documentary always happens as usual and does not count toward the limit.
+1. **Weekly limit:** `git pull`, read `log/extra_docs.md`. If there is already a line with status `PLANNED` or `DONE` dated in the current week (Monday–Sunday, Europe/Vienna), stop quietly. `FAILED` lines do not count.
+2. **The check (be strict – most days the answer is NO):** research the last 24–48 h (8–12 searches: world news, "trending now", Google Trends / most searched, BBC, Reuters, AP, Al Jazeera, DW, Guardian, NYT front pages). Say YES only if ALL of these hold:
+   - **dominating:** it is the lead or a top story at at least 3 major international outlets on different continents today;
+   - **everyone talks about it:** clearly trending (top searches, huge discussion online), not just covered;
+   - **long debated & world interest:** a topic that has been discussed for a long time (or will clearly be discussed for weeks/months) and matters to people in many countries;
+   - **substance:** enough confirmed, sourced facts for a 5–10 minute documentary (two reputable sources per number, hard rule 3);
+   - **new:** not already a DOC or EXTRA-DOC in `log/topics.md` (unless there is major new news), and allowed by the hard rules (war/tragedy only if really important, hard rule 2).
+   Normal "interesting news" is NOT enough – that is what the daily Shorts are for. If in doubt: NO. If NO: stop quietly (no message, no commit).
+3. **If YES – reserve the slot immediately** (so the 15:30 slot-2 run skips): append `- <DATE> PLANNED: <topic>` to `log/extra_docs.md`, commit + push right away.
+4. Produce like section B, with these differences:
+   - Job dir `/home/claude/jobs/<DATE>-extra/`. Research 12–20 searches/fetches.
+   - Length **5 to 10 minutes, never over 10:00** (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats). Cold open, intro ≤ 40 s, a new question/reveal every 60–90 s, last chapter "Fact Check"/sources. If `make_doc.sh` reports > 10:00, trim and rebuild.
+   - Thumbnail as in B5. Three Shorts about this documentary exactly like B6 (same CTA card style, section S rules, real photos).
+   - Hand-off (section C) with orders **2 (doc, with thumbnail), 3, 4, 5 (Shorts with `{DOC_LINK}`)** – order 1 is the 12:00 Short. Doc `"drive_name": "<DATE> Extra-Doku - <Title>"`.
+   - Append `- <DATE> EXTRA-DOC: <topic> (<main numbers>)` to `log/topics.md`, change today's line in `log/extra_docs.md` to `- <DATE> DONE: <topic>`. Commit + push, check the raw URLs return 200. Do NOT upload: the 18:00 upload run publishes it.
+5. **Deadline / fallback:** the hand-off must be pushed by ~17:40. If the production fails or will clearly not be ready by then, change today's line to `- <DATE> FAILED: <topic> (<reason>)`, remove any partial files from `out/pending/`, and make the normal slot-2 Short yourself (section A, order 2) so 18:00 still has a video. Report the failure in one short German sentence.
+6. Finish (only on YES) with a short German message: which topic, why it qualified (the 3 outlets + trend evidence), doc length, the 3 Short titles, "geht um 18 Uhr online".
+
 ## C. Hand-off format (production → upload)
 Copy files to `out/pending/` in the repo:
 - `<DATE>_<order>_<slug>.mp4` (+ optional `<DATE>_<order>_<slug>.png` thumbnail, < 2 MB)
@@ -128,18 +153,19 @@ Copy files to `out/pending/` in the repo:
  "tags": ["...", "..."], "thumbnail": null, "drive_name": "<DATE> Short - <Topic>"}
 ```
 Doc: `"type": "doc"`, `"thumbnail": "<file>.png"`, `"drive_name": "<DATE> Doku - <Title>"`. Titles ≤ 100 chars, Shorts titles end with `#shorts`.
-Descriptions: Shorts follow section S (2–3 sentences); docs 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday): they must be about that same day's documentary. Description starts with these two lines:
+Descriptions: Shorts follow section S (2–3 sentences); docs 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday and extra doc, section E): they must be about that same day's documentary. Description starts with these two lines:
 `▶ WATCH THE FULL DOCUMENTARY: <doc title>` then `{DOC_LINK}` on its own line, and repeat `▶ Full documentary: {DOC_LINK}` after the summary text.
 Upload order is strict: the doc (order 1) first, then replace every `{DOC_LINK}` with `https://www.youtube.com/watch?v=<doc video id>`. If the doc upload fails, do NOT upload its Shorts; keep them in pending and report.
 Commit + push. Then verify each raw URL returns 200:
 `curl -sI https://raw.githubusercontent.com/Xamxis/deep-record-upload/main/out/pending/<file> | head -1`
 
 ## D. Upload task (Mon–Sat ~12:00 and ~18:00; Sunday ~12:00)
-1. `git pull`. Upload every pending .json for today that is not yet in `log/uploads.md` (the 12:00 run normally finds slot 1, the 18:00 run slot 2). If there is none: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
+1. `git pull`. Upload every pending .json for today that is not yet in `log/uploads.md` (the 12:00 run normally finds slot 1, the 18:00 run slot 2 – or, on an extra doc day, the extra doc package order 2–5, section E). If there is none: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
+   - **18:00 run on an extra doc day:** if `log/extra_docs.md` has today's line with `PLANNED` and nothing is pending yet, the extra production is still working: `git pull` every 5 minutes for up to 45 minutes. When the package appears (line becomes `DONE`), upload the doc (order 2) first, then the 3 Shorts with its link (same rules as Sunday). If the line becomes `FAILED`, upload the slot-2 Short instead. If still nothing after 45 minutes, report that the extra doc production failed.
 2. Process files sorted by order. For each (Zapier MCP; always `inspect_zapier_actions` first):
    - **YouTube** `youtube_upload_video` (selected_api `YouTubeV4CLIAPI`, action `upload_video`): title, description (replace `{DOC_LINK}` with the doc's `play_url` from this run), `video` = raw URL, `thumbnail` = raw URL of png if any, `privacy_status` "public", tags, `made_for_kids` "false", `default_language` "en", `default_audio_language` "en", `category_id` "27" (Education), `notify_subscribers` "true".
    - **Drive archive** `google_drive_upload_file` (selected_api `GoogleDriveCLIAPI`, action `file`): `file` = raw URL, `folder` = `1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf` (folder "Deep Record Videos"), `new_name` = drive_name **without** ".mp4" (Drive adds the extension).
    - If an upload fails: retry once; on second failure keep the files in pending and report.
 3. Append `- <DATE> <type>: <title> → <play_url>` to `log/uploads.md`, `git rm` the uploaded files from `out/pending/`, commit + push.
 4. Send the user a short German message (SendUserMessage): what went online + YouTube links + Drive folder link https://drive.google.com/drive/folders/1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf
-   - After the Sunday upload, the German message must also remind the user to set the documentary as "Related video" ("Ähnliches Video") on each of the 3 Shorts in YouTube Studio (list the 3 Shorts links + the doc link). This cannot be done through Zapier.
+   - After the Sunday upload and after an extra doc upload (section E), the German message must also remind the user to set the documentary as "Related video" ("Ähnliches Video") on each of the 3 Shorts in YouTube Studio (list the 3 Shorts links + the doc link). This cannot be done through Zapier.
