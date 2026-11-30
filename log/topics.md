@@ -5,3 +5,4 @@
 - 2026-11-28 short2: US Black Friday online sales hit $13.1B (Adobe; +11.1% vs $11.8B 2025; forecast $12.9B; Cyber Monday forecast $15.1B)
 - 2026-11-29 DOC: Riemann hypothesis proof by Levent Alpöge with Claude (Nov 20; ~17M lines Lean, 175,187 files; certified Nov 21 by Lean FRO + Mathlib; Masullo 940-page rival draft; Clay $1M not awarded) + 3 Shorts (167 years, 17M lines, $1M prize)
 - 2026-11-30 short1: Pakistan's first astronaut Muhammad Zeeshan Ali = first foreigner on Tiangong (5 days; up Shenzhou-24, down Shenzhou-23 with Hong Kong's 1st astronaut, landed Nov 29 US time; Zhu Yangzhu stays ~1 year)
+- 2026-11-30 short2: NASA Europa Clipper Earth gravity-assist flyby Dec 3, 2026 (~3,200 km; launched Oct 14, 2024 Falcon Heavy; Mars flyby Mar 1, 2025 at 884 km; 2.9 bn km; Jupiter April 2030; ~49 Europa flybys)
