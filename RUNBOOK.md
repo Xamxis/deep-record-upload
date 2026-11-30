@@ -16,7 +16,7 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 - **Tags:** always 5–10 tags (topic, names, field, `shorts` for Shorts).
 - **Metadata on every upload:** category **Education** (`category_id` "27"), `default_language` "en", `default_audio_language` "en".
 - **Documentary intros:** the first 15 seconds must show the strongest moment or question of the story; the intro chapter ends by ~0:40 at the latest.
-- **Shorts → documentary:** links in Shorts descriptions are not clickable, and the "Related video" field needs YouTube's advanced-feature verification (not available yet). So every Short about a documentary must say at the end, spoken AND on screen, that the full documentary is on the Deep Record channel.
+- **Shorts → documentary:** links in Shorts descriptions are not clickable. The doc hint is shown ON SCREEN only (CTA card at the end); it is NOT spoken – the narration ends with the loop sentence (Short style rule 8). The user sets the documentary as "Related video" on each Sunday Short by hand in YouTube Studio (section D reminds them).
 
 ## Short style (mandatory for EVERY Short, daily and Sunday)
 1. TOPIC: a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people actively search for today. Hard rules still apply.
@@ -114,7 +114,7 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 10:00 or > 30:00 min, add/trim beats and rebuild.
    Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
 5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
-6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Real photos as in section S rule 6 (in `<job>/img/`). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
+6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, the cta beat is mandatory ON SCREEN; its narration is the loop sentence or `""` – never a spoken doc/follow line (decision 2026-11-30)). Real photos as in section S rule 6 (in `<job>/img/`). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
 7. Hand off (section C): doc = order 1 (with thumbnail), Shorts = order 2,3,4 with `{DOC_LINK}` in their descriptions.
 8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
 9. Do NOT upload in the production run. The Sunday upload run at ~12:00 publishes the doc first, then the 3 Shorts with the doc link. Fallback only: if the production finishes after 12:05 and today's doc is not yet in `log/uploads.md`, do section D yourself right away.
