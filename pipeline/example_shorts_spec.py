@@ -1,3 +1,5 @@
+# Retention rules (RUNBOOK "Short style" 6-11): first sentence <= 12 words with the surprise, 30-45 s,
+# no spoken "follow" line, the cta narration is the LOOP sentence (or "" for a silent card).
 # Photos (RUNBOOK section S rule 6): download with pipeline/images.py into <job>/img/<name>.jpg,
 # then add img="<name>" to a beat visual, e.g. dict(k="big", big="1,000,000", cap="...", img="starlink"),
 # and use one dict(k="photo", cap="Short label (archive)", img="<name>") beat per Short.
@@ -12,14 +14,14 @@ CAPFIX = [("one million", "1 million"), ("One million", "1 million"), ("November
 SHORTS = [
  dict(slug="2026-11-27_spacex_million_satellites", tag="1 MILLION SATELLITES · APPROVED", beats=[
   (dict(k="big", big="1,000,000", cap="satellites approved · Nov 25, 2026"),
-   "One million satellites. On November twenty-fifth, US regulators gave SpaceX permission to launch up to one million of them, to work as data centers for artificial intelligence, in space."),
+   "One million satellites. US regulators just said yes to SpaceX. On November twenty-fifth, they approved up to one million of them, as data centers in space."),
   (dict(k="facts", h="Why space?", items=["Almost constant sunlight for power", "No fight over land, grids or cooling water", "Linked back to Earth via Starlink"]),
-   "The idea behind the project, called Starmind: in orbit, solar power is almost constant, and there is no fight over land, power grids or water for cooling."),
+   "The project is called Starmind. In orbit, solar power is almost constant, and there is no fight over land, power grids or cooling water."),
   (dict(k="big", big="~17,000", cap="satellites in orbit today, in total (ESA estimate, early 2026)"),
-   "For comparison: right now, there are only around seventeen thousand satellites in orbit in total."),
+   "Right now, only about seventeen thousand satellites circle Earth in total."),
   (dict(k="facts", h="The catch", warn=True, items=["Half must fly by 2038, all by 2040", "Nothing above 600 km without a final debris plan", "Astronomers and Amazon had asked to block it"]),
-   "The approval comes with conditions. Half the satellites must be launched by twenty thirty-eight, the rest by twenty forty, and nothing may fly above six hundred kilometers until SpaceX files a final debris plan. Astronomers and Amazon had asked regulators to block it."),
+   "But there is a catch. Half must fly by twenty thirty-eight, all by twenty forty. Astronomers and Amazon wanted it blocked."),
   (dict(k="cta"),
-   "One big story, every day. Follow Deep Record."),
+   "So how many satellites did SpaceX just get?"),   # LOOP sentence -> leads back to "One million satellites."
  ]),
 ]

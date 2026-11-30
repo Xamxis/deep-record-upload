@@ -13,6 +13,8 @@ except ImportError:
 W, H, FPS = 1080, 1920, 30
 R.W, R.H = W, H
 SR = 24000
+LEAD = 0.08         # seconds of silence before the first word (voice audible after <= 0.1 s, retention rule)
+SILENT_HOLD = 1.2   # seconds a beat with empty narration (CTA card) stays on screen
 
 CTA_TITLE = SPEC.CTA_TITLE
 CTA_KICKER = getattr(SPEC, 'CTA_KICKER', 'FULL DOCUMENTARY')
@@ -184,13 +186,22 @@ def main():
         if S['slug'] not in only: continue
         voice_parts, segs = [], []   # segs: (beat_idx, start, end) ; caps: (text, start, end)
         caps = []
-        t = 0.25
-        voice_parts.append(np.zeros(int(0.25 * SR), np.float32))
+        # retention: the voice starts after at most 0.1 s (no silent lead-in)
+        t = LEAD
+        voice_parts.append(np.zeros(int(LEAD * SR), np.float32))
         beat_times = []
         for bi, (v, txt) in enumerate(S['beats']):
             bstart = t
-            for sent in re.split(r'(?<=[.!?])\s+', txt):
-                a = synth(fix(sent), getattr(SPEC, 'SPEED', 1.06)); d = len(a) / SR
+            if not txt.strip():
+                # silent beat (e.g. CTA card without a spoken line): hold the card briefly
+                g = np.zeros(int(SILENT_HOLD * SR), np.float32); voice_parts.append(g); t += SILENT_HOLD
+                beat_times.append((bstart if bi else 0.0, t)); continue
+            for sent in re.split(r'(?<=[.!?])\s+', txt.strip()):
+                a = synth(fix(sent), getattr(SPEC, 'SPEED', 1.06))
+                if len(voice_parts) == 1:   # very first sentence: cut the TTS engine's own leading silence
+                    on = np.flatnonzero(np.abs(a) > 0.02 * np.max(np.abs(a)))
+                    if len(on): a = a[max(0, on[0] - int(0.01 * SR)):]
+                d = len(a) / SR
                 cs = chunks(capfix(sent)); tot = sum(len(c) for c in cs); ct = t
                 for c in cs:
                     cd = d * len(c) / tot; caps.append((c, ct, ct + cd)); ct += cd
@@ -227,6 +238,9 @@ def main():
                 cr = Image.new('RGBA', (W, 60), (0, 0, 0, 0)); ImageDraw.Draw(cr).text(
                     (60, 14), ph.credit, font=font('reg', 26), fill=(225, 228, 238, 200), stroke_width=2, stroke_fill=(0, 0, 0, 140))
                 layouts[bi].append(R.El(cr, 0, 1800, 0.0, rise=0))
+        # retention: beat 1 has no fade-in / rise animation, the big number is fully visible from frame 0
+        for el in layouts[0]:
+            el.at, el.rise = -1.0, 0
         def beat_base(bi, lt):
             ph = photos[bi]
             if ph is None: return base

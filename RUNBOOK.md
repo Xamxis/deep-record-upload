@@ -20,10 +20,19 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 
 ## Short style (mandatory for EVERY Short, daily and Sunday)
 1. TOPIC: a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people actively search for today. Hard rules still apply.
-2. HOOK (first 1–2 s): beat 1 is always `big` with ONE huge number (year, count, price, distance). The `tag` pill is a short curiosity question or contrast, max ~32 chars (e.g. "TWO RIEMANN PROOFS IN ONE DAY?", "167 YEARS. THEN 8 HOURS."). The first spoken sentence explains why the number matters and creates tension. No intro, no greeting, no channel name.
-3. ARC in 4 content beats: (1) big number + why it matters, (2) what happened (date, who, key fact), (3) the twist (rival, catch, reaction, unexpected detail), (4) status now (`warn=True`, what is still open). Then the CTA beat.
-4. FORMAT: 38–48 s total (~90–110 spoken words), short sentences. `facts` beats: short heading ("November 20, 2026", "Hours later", "The catch", "Status") and max 3 items of max ~6 words. Captions show digits (CAPFIX).
+2. HOOK (first 1–2 s): beat 1 is always `big` with ONE huge number (year, count, price, distance). The `tag` pill is a short curiosity question or contrast, max ~32 chars (e.g. "TWO RIEMANN PROOFS IN ONE DAY?", "167 YEARS. THEN 8 HOURS."). The first spoken sentence (≤ 12 words) already contains the conflict or surprise. No intro, no greeting, no channel name.
+3. ARC in 4 content beats: (1) big number + why it matters, (2) what happened (date, who, key fact), (3) the twist (rival, catch, reaction, unexpected detail), (4) status now (`warn=True`, what is still open). Then the CTA beat (no spoken "follow" line, see rule 8).
+4. FORMAT: 30–45 s total (~75–100 spoken words), short sentences. `facts` beats: short heading ("November 20, 2026", "Hours later", "The catch", "Status") and max 3 items of max ~6 words. Captions show digits (CAPFIX).
 5. METADATA: title = the curiosity question or most surprising fact, max ~60 chars, ending with "#shorts". Description: 2–3 sentences, "Sources: …", 3–5 hashtags incl. the main search keyword. Tags: exact names people search for (person, project, place, organisation).
+
+### Retention rules (from channel stats, November 2026 – these override any older rule in this file that conflicts)
+Background: 87 % of views come from the Shorts feed. Shorts with ~90 % average view percentage got the most views; Shorts with 10–27 % stalled at once (viewers left after 4–9 s). Docs are watched to ~25 %.
+6. **RETENTION FIRST:** The goal of every Short is >85 % average view percentage. Anything that does not keep people watching gets cut.
+7. **First spoken sentence** ≤ 12 words and must already contain the conflict or the surprise. No setup sentence before it. (`shorts.py` shows the big number of beat 1 fully from frame 0 and starts the voice after ≤ 0.1 s – do not add intros.)
+8. **LOOP:** the last spoken sentence leads naturally back into the first sentence (e.g. it ends with a question that the opening number answers). The CTA card stays visible at the end but has NO spoken "follow" line. The narration ends with the loop sentence. (In the spec: put the loop sentence as the narration of the `cta` beat, or give the `cta` beat an empty narration `""` – it is then shown silently for ~1.2 s.)
+9. **Length 30–45 s** (~75–100 spoken words). Every beat must add a new fact. No filler.
+10. **Topic choice:** among the allowed topics, prefer stories people are searching for right now (trending searches, big names, a clear number). Avoid topics that only make sense with long background explanation.
+11. **Title:** contains the exact search keyword (name of the person, project, place or thing) within the first 40 characters.
 
 ## 0. Setup (every run)
 ```sh
@@ -37,25 +46,25 @@ sh pipeline/setup.sh        # pip deps + voice model (~350 MB, ~1 min)
 ```
 Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropic.com" commit ...`, push with `git -c push.negotiate=true push`.
 
-## S. Style rules for EVERY Deep Record Short (daily and Sunday; these override anything below that conflicts)
+## S. Style rules for EVERY Deep Record Short (daily and Sunday; these override anything below that conflicts – but the "Retention rules" above override section S)
 1. **Topic:** a story with a twist or tension – a record, a surprise, a race, a reversal, a "first ever", or a long-standing mystery that suddenly moves. Prefer topics people are actively searching for today. Hard rule 2 still applies (no war, terror, disaster, crime, death or tragedy).
 2. **Hook (first 1–2 s):**
    - Beat 1 is always a `big` visual: ONE huge number (a year, a count, a price, a distance) that makes people curious.
    - `tag` (pill at the top) = a short curiosity question or contrast, max ~32 chars, e.g. "TWO RIEMANN PROOFS IN ONE DAY?", "1 MILLION SATELLITES?", "167 YEARS. THEN 8 HOURS."
-   - The first spoken sentence explains why that number matters and creates tension. No intro, no greeting, no channel name.
+   - The first spoken sentence (≤ 12 words) already contains the conflict or surprise. No intro, no greeting, no channel name, no setup sentence.
 3. **Story arc, 4 content beats:**
    - Beat 1: the big number + why it matters (the setup / how long or how big)
    - Beat 2: what happened (date, who, the key fact)
    - Beat 3: the twist (a rival, a catch, a reaction, an unexpected detail)
    - Beat 4: the status right now (`warn=True`, red accent), what is still open
-   - Then the CTA beat.
+   - Then the CTA beat (narration = the loop sentence, or empty; never a spoken "follow" line).
 4. **Format:**
-   - Total length 38–48 s (about 90–110 spoken words). Short sentences.
+   - Total length 30–45 s (about 75–100 spoken words). Short sentences. Every beat adds a new fact, no filler.
    - `facts` beats: a short heading (date, "Hours later", "The catch", "Status") and max 3 items, each max ~6 words.
    - Captions show digits, not words (use `CAPFIX`).
    - Every number must be confirmed by two reputable sources.
 5. **Metadata:**
-   - Title: the curiosity question or the most surprising fact, max ~60 chars, ending with "#shorts".
+   - Title: the curiosity question or the most surprising fact, max ~60 chars, ending with "#shorts". The exact search keyword (person, project, place, thing) within the first 40 characters.
    - Description: 2–3 sentences, then "Sources: …", then 3–5 hashtags incl. the main search keyword of the topic. (Sunday doc Shorts additionally keep the documentary link lines from section C.)
    - Tags: include the exact names people search for (person, project, place, organisation).
    - Never mention AI, artificial voices or automation in title, description, tags or on-screen text when it refers to how the video was made.
@@ -81,8 +90,8 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", science, tech, economy, space, health…). Pick ONE story following the hard rules and the style rules in section S (twist/tension, actively searched today, easy to explain with 2–4 numbers).
 2. Create `/home/claude/jobs/<DATE>-short/shorts_spec.py` modeled on `pipeline/example_shorts_spec.py`:
    - `SHORTS = [dict(slug="<DATE>_<topic>", tag="CURIOSITY QUESTION · MAX ~32 CHARS", beats=[...])]`
-   - beat visuals: `big` (big, cap) · `facts` (h, items[≤3 short lines], warn=True for red accent) · `quote` (q, who, where) · `cta` (last beat, narration "One big story, every day. Follow Deep Record.")
-   - 4 content beats + cta following the arc in section S (beat 1 = `big` number, beat 4 = status with `warn=True`), total narration ~90–110 words → 38–48 s.
+   - beat visuals: `big` (big, cap) · `facts` (h, items[≤3 short lines], warn=True for red accent) · `quote` (q, who, where) · `cta` (last beat: CTA card on screen, narration = the loop sentence or `""`, never "Follow Deep Record")
+   - 4 content beats + cta following the arc in section S (beat 1 = `big` number, beat 4 = status with `warn=True`), total narration ~75–100 words → 30–45 s.
    - `CTA_KICKER='DEEP RECORD'`, `CTA_TITLE='ONE STORY.\nEVERY DAY.'`, `CTA_SUB='A new story every day'`
    - `GLYPHS` = 6–8 short numbers/words from the story (background decoration).
    - `TTS_FIX` for names/abbreviations the voice may mispronounce; `CAPFIX` = (spoken words, caption digits) pairs so captions show digits.
@@ -96,11 +105,13 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the most interesting story of the week (hard rules apply). It may be one of the week's Shorts topics if it is the best one.
 2. Research deeply (20–30 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
 3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
-   - Length **15–30 minutes, chosen by the topic**: as long as the story has real, sourced substance, never padded (rough guide: 15 min ≈ 2,200 words / ~9–11 chapters / ~70 beats; 30 min ≈ 4,300 words / ~16 chapters / ~130 beats). Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
+   - Length **10–30 minutes, chosen by the topic**: as long as the story has real, sourced substance, never padded (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats; 15 min ≈ 2,200 words / ~9–11 chapters / ~70 beats; 30 min ≈ 4,300 words / ~16 chapters / ~130 beats). Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
    - Open with a cold open: the strongest moment/question in the first 15 s; keep the `Intro` chapter under ~40 s.
+   - The first 30 seconds show the most surprising fact and the central question of the film, before any background or history.
+   - Every 60–90 seconds a new open question or reveal, so viewers keep watching.
    - Set `TITLE`, `CHAPTERS`, `GLYPHS`, `TTS_FIX`, `SOURCES`. No on-screen or spoken mention of how it was made.
    - Map beats: `hl` keys must be country names as in `pipeline/mapdata/countries.geojson` (`properties.name`).
-4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 15:00 or > 30:00 min, add/trim beats and rebuild.
+4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 10:00 or > 30:00 min, add/trim beats and rebuild.
    Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
 5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
 6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Real photos as in section S rule 6 (in `<job>/img/`). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
@@ -131,3 +142,4 @@ Commit + push. Then verify each raw URL returns 200:
    - If an upload fails: retry once; on second failure keep the files in pending and report.
 3. Append `- <DATE> <type>: <title> → <play_url>` to `log/uploads.md`, `git rm` the uploaded files from `out/pending/`, commit + push.
 4. Send the user a short German message (SendUserMessage): what went online + YouTube links + Drive folder link https://drive.google.com/drive/folders/1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf
+   - After the Sunday upload, the German message must also remind the user to set the documentary as "Related video" ("Ähnliches Video") on each of the 3 Shorts in YouTube Studio (list the 3 Shorts links + the doc link). This cannot be done through Zapier.
