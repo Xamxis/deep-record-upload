@@ -215,8 +215,13 @@ def main():
         base = background(si * 11 + 4, S['tag'])
         hdr = header_layer(S['tag'])
         layouts = [layout(v, e - s) for (v, _), (s, e) in zip(S['beats'], beat_times)]
-        photos = [Photo(v['img'], 0.85 if v['k'] == 'photo' else 0.42, bi) if v.get('img') else None
-                  for bi, (v, _) in enumerate(S['beats'])]
+        def load_photo(bi, v):
+            if not v.get('img'): return None
+            try: return Photo(v['img'], 0.85 if v['k'] == 'photo' else 0.42, bi)
+            except Exception as ex:
+                print(f'WARNING: photo {v["img"]!r} not usable ({ex}); beat {bi} uses the graphic background', flush=True)
+                return None
+        photos = [load_photo(bi, v) for bi, (v, _) in enumerate(S['beats'])]
         for bi, ph in enumerate(photos):
             if ph and ph.credit:
                 cr = Image.new('RGBA', (W, 60), (0, 0, 0, 0)); ImageDraw.Draw(cr).text(

@@ -1,3 +1,6 @@
+# Photos (RUNBOOK section S rule 6): download with pipeline/images.py into <job>/img/<name>.jpg,
+# then add img="<name>" to a beat visual, e.g. dict(k="big", big="1,000,000", cap="...", img="starlink"),
+# and use one dict(k="photo", cap="Short label (archive)", img="<name>") beat per Short.
 CTA_KICKER = 'DEEP RECORD'
 GLYPHS = ['1,000,000', '600 km', '2038', '2040', '●', '■', '17,000', '+']
 CTA_TITLE = 'ONE STORY.\nEVERY DAY.'

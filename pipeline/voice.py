@@ -9,7 +9,7 @@ Channel voice settings (change here, used by shorts.py and tts.py):
 import numpy as np, subprocess, tempfile, os, soundfile as sf
 SR = 24000
 VOICE = 'af_heart'
-STUDIO = False
+STUDIO = True
 STUDIO_FILTER = ('highpass=f=70,equalizer=f=180:t=q:w=1:g=3,equalizer=f=3500:t=q:w=1.5:g=2.5,'
                  'acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2')
 

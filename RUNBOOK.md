@@ -31,6 +31,7 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 # (owner Xamxis, repo deep-record-upload, access push) and clone it to that path.
 cd /home/claude/deep-record-upload && git pull -q
 sh pipeline/setup.sh        # pip deps + voice model (~350 MB, ~1 min)
+# Voice settings live in pipeline/voice.py (VOICE, STUDIO). Do not change them in a run.
 # If fonts from pipeline/render.py are missing (CrimsonText-Italic.ttf, DejaVuMathTeXGyre.ttf),
 # symlink them at those exact paths to LiberationSerif-Italic.ttf / DejaVuSans.ttf before rendering.
 ```
@@ -58,6 +59,20 @@ Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropi
    - Description: 2–3 sentences, then "Sources: …", then 3–5 hashtags incl. the main search keyword of the topic. (Sunday doc Shorts additionally keep the documentary link lines from section C.)
    - Tags: include the exact names people search for (person, project, place, organisation).
    - Never mention AI, artificial voices or automation in title, description, tags or on-screen text when it refers to how the video was made.
+6. **Real photos (mandatory, since 2026-11-30):**
+   - At least 3 of the 4 content beats get a real photo: add `img="<name>"` to the beat visual (works on `big`, `facts`, `quote`). The photo is shown behind the text, darkened, slowly panning, with a small credit line at the bottom.
+   - Use the beat kind `photo` (`dict(k="photo", cap="<max ~8 words>", img="<name>")`) once per Short for the strongest picture: the photo is bright and only a short label box is shown.
+   - Get photos ONLY with `pipeline/images.py` (it filters licenses: public domain, CC0, CC BY, CC BY-SA). Never use images from news sites, Google, social media or stock sites. No AI-generated images.
+     ```sh
+     python3 pipeline/images.py search "<subject>" [commons|nasa]     # list candidates (id, size, license, author)
+     python3 pipeline/images.py get "<id>" <job>/img/<name>.jpg       # download + credit json
+     python3 pipeline/images.py credits <job>/img                     # "Images: ..." line for the description
+     ```
+     Wikimedia's API is heavily rate-limited (the script waits automatically): plan ~4–6 searches per Short, search in English with the concrete subject (person, spacecraft, building, place, organisation). NASA (`nasa`) is best for space, Earth and science pictures.
+   - The photo must show the real subject (the person, object, place or organisation of the story). If it is an older or similar picture (e.g. an earlier launch of the same rocket), the on-screen text must not claim it is the new event; in a `photo` beat add "(archive)" to the label.
+   - No photos of private persons, children or accidents; no pictures whose main content is someone else's logo or artwork.
+   - The description MUST contain the `Images: ...` line (output of `images.py credits`) directly before the `Sources:` line – this credit is required by the CC BY / CC BY-SA licenses.
+   - If no fitting licensed photo exists for a beat, leave that beat without `img` (the old graphic background is used). Never skip the license check.
 
 ## A. Daily news Shorts (Mon–Sat, two per day, production task)
 Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2 at ~18:00 (Europe/Vienna). Each slot has its own production run (slot 1 ~10:00, slot 2 ~15:30) and its own upload run.
@@ -71,7 +86,8 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
    - `CTA_KICKER='DEEP RECORD'`, `CTA_TITLE='ONE STORY.\nEVERY DAY.'`, `CTA_SUB='A new story every day'`
    - `GLYPHS` = 6–8 short numbers/words from the story (background decoration).
    - `TTS_FIX` for names/abbreviations the voice may mispronounce; `CAPFIX` = (spoken words, caption digits) pairs so captions show digits.
-3. Render: `WORK=<job> python3 pipeline/music.py && WORK=<job> python3 pipeline/shorts.py`
+3. Photos: pick and download them with `pipeline/images.py` into `<job>/img/` (section S, rule 6), then add `img=` to the beats.
+   Render: `WORK=<job> python3 pipeline/music.py && WORK=<job> python3 pipeline/shorts.py`
    Output: `<job>/shorts/Deep_Record_<slug>.mp4`. Look at the `chk_0_*.png` frames (Read tool) – fix overflow/typos and re-render if needed.
 4. Hand off to the upload task: see section C (type `short`, order = slot number).
 5. Append to `log/topics.md`: `- <DATE> short<slot>: <one-line topic> (<main numbers>)`. Commit + push.
@@ -87,7 +103,7 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 4. Build: `WORK=<job> sh pipeline/make_doc.sh` → `<job>/out.mp4` (prints duration). If < 15:00 or > 30:00 min, add/trim beats and rebuild.
    Check frames: `ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png` at 5–6 points, look at them.
 5. Thumbnail: `WORK=<job> python3 pipeline/thumb.py "BIG WORD" "AMBER LINE 1" "AMBER LINE 2" "subtitle" <job>/thumb.png ["map:Country1,Country2" | "us:State"]` – check it visually.
-6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
+6. Three Shorts about the documentary (same spec format and the style rules in section S, `CTA_KICKER='FULL DOCUMENTARY'`, `CTA_TITLE=<doc short title>`, `CTA_SUB='now on the Deep Record channel'`, CTA narration "The full documentary is now on the Deep Record channel." – the cta beat is mandatory, spoken and on screen). Real photos as in section S rule 6 (in `<job>/img/`). Render with `WORK=<job> python3 pipeline/shorts.py` (put `shorts_spec.py` in the same job dir).
 7. Hand off (section C): doc = order 1 (with thumbnail), Shorts = order 2,3,4 with `{DOC_LINK}` in their descriptions.
 8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
 9. Do NOT upload in the production run. The Sunday upload run at ~12:00 publishes the doc first, then the 3 Shorts with the doc link. Fallback only: if the production finishes after 12:05 and today's doc is not yet in `log/uploads.md`, do section D yourself right away.
@@ -97,7 +113,7 @@ Copy files to `out/pending/` in the repo:
 - `<DATE>_<order>_<slug>.mp4` (+ optional `<DATE>_<order>_<slug>.png` thumbnail, < 2 MB)
 - `<DATE>_<order>_<slug>.json`:
 ```json
-{"type": "short", "title": "... #shorts", "description": "...\n\nSources: ...\n\n#Tag #Tag",
+{"type": "short", "title": "... #shorts", "description": "...\n\nImages: ...\nSources: ...\n\n#Tag #Tag",
  "tags": ["...", "..."], "thumbnail": null, "drive_name": "<DATE> Short - <Topic>"}
 ```
 Doc: `"type": "doc"`, `"thumbnail": "<file>.png"`, `"drive_name": "<DATE> Doku - <Title>"`. Titles ≤ 100 chars, Shorts titles end with `#shorts`.
