@@ -11,3 +11,4 @@
 - 2026-11-29 short: Who Checks a 17-Million-Line Math Proof? #shorts → https://www.youtube.com/watch?v=Tualozcv4gI
 - 2026-11-29 short: Riemann Proved, But the $1M Prize Not Paid? #shorts → https://www.youtube.com/watch?v=TiFo8q0HhYc
 - 2026-11-30 short: Pakistan's First Astronaut: 1st Foreigner on Tiangong? #shorts → https://www.youtube.com/watch?v=w7YUAnOSkuQ
+- 2026-11-30 short: Europa Clipper: Why Is a Jupiter Probe Coming Back? #shorts → https://www.youtube.com/watch?v=9s-fnbhxO-U
