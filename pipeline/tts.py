@@ -18,7 +18,7 @@ for i,b in enumerate(script.B):
             if not s.strip(): continue
             a=synth(s,getattr(script,'SPEED',0.98))
             parts+= [a,gap]
-        sf.write(out+'.tmp.wav',np.concatenate(parts[:-1]),SR); os.rename(out+'.tmp.wav',out)
+        sf.write(out+'.tmp.wav',VOICE.studio(np.concatenate(parts[:-1])),SR); os.rename(out+'.tmp.wav',out)
     d=sf.info(out).duration; meta.append(d); print(i,round(d,1),flush=True)
 json.dump(meta,open(WORK+'/audio/durations.json','w'))
 print('TOTAL',sum(meta)/60)
