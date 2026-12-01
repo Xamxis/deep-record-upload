@@ -13,3 +13,4 @@
 - 2026-11-30 short: Pakistan's First Astronaut: 1st Foreigner on Tiangong? #shorts → https://www.youtube.com/watch?v=w7YUAnOSkuQ
 - 2026-11-30 short: Europa Clipper: Why Is a Jupiter Probe Coming Back? #shorts → https://www.youtube.com/watch?v=9s-fnbhxO-U
 - 2026-12-01 short: Quantum-Proof Encryption Cracked After 2 Years? #shorts → https://www.youtube.com/watch?v=jSprelzwW0U
+- 2026-12-01 short: Earth's First Month Above 2°C? November 2026 #shorts → https://www.youtube.com/watch?v=OQelN7Za2jQ
