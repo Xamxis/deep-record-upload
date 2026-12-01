@@ -7,3 +7,4 @@
 - 2026-11-30 short1: Pakistan's first astronaut Muhammad Zeeshan Ali = first foreigner on Tiangong (5 days; up Shenzhou-24, down Shenzhou-23 with Hong Kong's 1st astronaut, landed Nov 29 US time; Zhu Yangzhu stays ~1 year)
 - 2026-11-30 short2: NASA Europa Clipper Earth gravity-assist flyby Dec 3, 2026 (~3,200 km; launched Oct 14, 2024 Falcon Heavy; Mars flyby Mar 1, 2025 at 884 km; 2.9 bn km; Jupiter April 2030; ~49 Europa flybys)
 - 2026-12-01 short1: Anthropic publishes 4 papers with theoretical attack on lattice post-quantum standards ML-KEM/ML-DSA (Nov 30; NIST finalized 2024; no practical threat, 'galaxy-sized computer' - Peikert)
+- 2026-12-01 short2: Earth's global temperature above 2°C vs pre-industrial for ~10 days (Copernicus; from ~Nov 19; Nov 28 hottest day ever at 2.3°C; old record 3 days Feb 2024; record El Niño since June; Paris = long-term average)
