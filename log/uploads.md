@@ -14,3 +14,4 @@
 - 2026-11-30 short: Europa Clipper: Why Is a Jupiter Probe Coming Back? #shorts → https://www.youtube.com/watch?v=9s-fnbhxO-U
 - 2026-12-01 short: Quantum-Proof Encryption Cracked After 2 Years? #shorts → https://www.youtube.com/watch?v=jSprelzwW0U
 - 2026-12-01 short: Earth's First Month Above 2°C? November 2026 #shorts → https://www.youtube.com/watch?v=OQelN7Za2jQ
+- 2026-12-02 short: Warren Buffett Dies at 96: Where Do 99% of His Billions Go? #shorts → https://www.youtube.com/watch?v=6T1X5e1IzUk
