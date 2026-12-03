@@ -16,3 +16,4 @@
 - 2026-12-01 short: Earth's First Month Above 2°C? November 2026 #shorts → https://www.youtube.com/watch?v=OQelN7Za2jQ
 - 2026-12-02 short: Warren Buffett Dies at 96: Where Do 99% of His Billions Go? #shorts → https://www.youtube.com/watch?v=6T1X5e1IzUk
 - 2026-12-02 short: Hera Finds DART's Stadium-Sized Crater on Dimorphos #shorts → https://www.youtube.com/watch?v=5bNf0QcwPNM
+- 2026-12-03 short: Bad Bunny Is Spotify's No. 1 for a Record 5th Time? #shorts → https://www.youtube.com/watch?v=ZZ9_41-RMpY
