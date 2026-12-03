@@ -10,3 +10,4 @@
 - 2026-12-01 short2: Earth's global temperature above 2°C vs pre-industrial for ~10 days (Copernicus; from ~Nov 19; Nov 28 hottest day ever at 2.3°C; old record 3 days Feb 2024; record El Niño since June; Paris = long-term average)
 - 2026-12-02 short1: Warren Buffett dies at 96 (Dec 1; pledged 99% of ~$150B fortune; Berkshire from textile firm to >$1T; CEO handover to Greg Abel end of 2025; gifts via children's foundations, Gates Foundation gifts stopped)
 - 2026-12-02 short2: ESA Hera first close-ups show DART crater on Dimorphos (DART hit Sept 26, 2022; Dimorphos 151 m; stadium-sized crater, one side flattened, hundreds of boulders; orbit ~33 min shorter; Hera to ~13 km in Dec; 2 cubesats Jan 2027)
+- 2026-12-03 short1: Spotify Wrapped 2026 - Bad Bunny global top artist for record 5th time (2020/21/22/25/26; >19.5B streams 2026; top song Djo "End of Beginning" (2022); Swift No. 3 behind Drake, No. 1 in 2023/24)
