@@ -13,3 +13,4 @@
 - 2026-12-03 short1: Spotify Wrapped 2026 - Bad Bunny global top artist for record 5th time (2020/21/22/25/26; >19.5B streams 2026; top song Djo "End of Beginning" (2022); Swift No. 3 behind Drake, No. 1 in 2023/24)
 - 2026-12-03 short2: ESA Gaia DR4 data release (Dec 2; ~2.8B stars/objects; 66 months 2014-2020; >400 TB; 23 dormant black holes, closest ~650 ly, heaviest ~37 suns; ~550 planets nearly confirmed; Gaia retired 2025; final release ~2030)
 - 2026-12-04 short1: Léon Marchand 200 m IM short-course world record 1:46.98 in Beijing (Dec 1; old WR 1:48.88 from 2024; 2.74 s ahead of Kós; first SC worlds medal; 6 WRs on night one; 200 fly WR Dec 3; meet until Dec 6)
+- 2026-12-04 short2: Bitcoin crashes to ~$50,000 (lowest since 2024, >13% in a day) after NSA/CISA/ONCD Dec 2 statement that AI firms found weaknesses in some encryption; Coinbase CEO Armstrong "code red" Dec 3; ~60% below >$126,000 peak (Oct 2025); no immediate threat per agencies
