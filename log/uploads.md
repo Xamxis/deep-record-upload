@@ -19,3 +19,4 @@
 - 2026-12-03 short: Bad Bunny Is Spotify's No. 1 for a Record 5th Time? #shorts → https://www.youtube.com/watch?v=ZZ9_41-RMpY
 - 2026-12-03 short: Gaia DR4: 23 Hidden Black Holes in One Data Release? #shorts → https://www.youtube.com/watch?v=JjeJ7fgmUzg
 - 2026-12-04 short: Léon Marchand: Nearly 2 Seconds Off a World Record? #shorts → https://www.youtube.com/watch?v=GgWg7HuK_WA
+- 2026-12-04 short: Why Did Bitcoin Just Crash to $50,000? #shorts → https://www.youtube.com/watch?v=RUwZCdof0Jo
