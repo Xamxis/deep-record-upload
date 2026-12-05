@@ -1,6 +1,9 @@
-# Retention rules (RUNBOOK "Short style" 6-11): first sentence <= 12 words with the surprise, 30-45 s,
-# no spoken "follow" line, the cta narration is the LOOP sentence (or "" for a silent card).
-# Photos (RUNBOOK section S rule 6): download with pipeline/images.py into <job>/img/<name>.jpg,
+# Short rules: RUNBOOK section S (updated 2026-12-05). In short: famous name + one huge number on a photo in beat 1,
+# first sentence <= 10 words with the surprise, beat 2 = re-hook (never starts with a date/history), 4 content beats,
+# 25-35 s (~60-85 words), last sentence of beat 4 = short loop question answered by the opening number.
+# Daily Shorts: NO cta beat (video ends ~0.25 s after the loop line). Doc Shorts (Sunday/extra doc): add
+# (dict(k="cta"), "<loop question>") as the last beat – the card promotes the doc, its narration is the loop line.
+# Photos (section S rule 8): download with pipeline/images.py into <job>/img/<name>.jpg,
 # then add img="<name>" to a beat visual, e.g. dict(k="big", big="1,000,000", cap="...", img="starlink"),
 # and use one dict(k="photo", cap="Short label (archive)", img="<name>") beat per Short.
 CTA_KICKER = 'DEEP RECORD'
@@ -14,14 +17,13 @@ CAPFIX = [("one million", "1 million"), ("One million", "1 million"), ("November
 SHORTS = [
  dict(slug="2026-11-27_spacex_million_satellites", tag="1 MILLION SATELLITES · APPROVED", beats=[
   (dict(k="big", big="1,000,000", cap="satellites approved · Nov 25, 2026"),
-   "One million satellites. US regulators just said yes to SpaceX. On November twenty-fifth, they approved up to one million of them, as data centers in space."),
-  (dict(k="facts", h="Why space?", items=["Almost constant sunlight for power", "No fight over land, grids or cooling water", "Linked back to Earth via Starlink"]),
-   "The project is called Starmind. In orbit, solar power is almost constant, and there is no fight over land, power grids or cooling water."),
+   "SpaceX just got approval for one million satellites."),
   (dict(k="big", big="~17,000", cap="satellites in orbit today, in total (ESA estimate, early 2026)"),
-   "Right now, only about seventeen thousand satellites circle Earth in total."),
-  (dict(k="facts", h="The catch", warn=True, items=["Half must fly by 2038, all by 2040", "Nothing above 600 km without a final debris plan", "Astronomers and Amazon had asked to block it"]),
-   "But there is a catch. Half must fly by twenty thirty-eight, all by twenty forty. Astronomers and Amazon wanted it blocked."),
-  (dict(k="cta"),
-   "So how many satellites did SpaceX just get?"),   # LOOP sentence -> leads back to "One million satellites."
+   "That is about sixty times everything in orbit today. And they are meant to be data centers in space."),
+  (dict(k="facts", h="Why space?", items=["Almost constant sunlight for power", "No fight over land or cooling water", "Approved by the FCC on Nov 25"]),
+   "In orbit, solar power is almost constant, and there is no fight over land or cooling water."),
+  (dict(k="facts", h="The catch", warn=True, items=["Half must fly by 2038, all by 2040", "Nothing above 600 km without a debris plan", "Astronomers and Amazon wanted it blocked"]),
+   "But half must fly by twenty thirty-eight. Astronomers and Amazon wanted it blocked. So how many satellites did SpaceX just get?"),
+   # last sentence = LOOP question -> answered by the opening "one million". Daily Short: no cta beat.
  ]),
 ]

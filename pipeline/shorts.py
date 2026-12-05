@@ -14,7 +14,8 @@ W, H, FPS = 1080, 1920, 30
 R.W, R.H = W, H
 SR = 24000
 LEAD = 0.08         # seconds of silence before the first word (voice audible after <= 0.1 s, retention rule)
-SILENT_HOLD = 1.2   # seconds a beat with empty narration (CTA card) stays on screen
+SILENT_HOLD = 1.0   # seconds a beat with empty narration (CTA card) stays on screen
+END_TAIL = 0.25     # seconds after the last word before the video ends/loops (was 0.6; short = clean loop)
 
 CTA_TITLE = SPEC.CTA_TITLE
 CTA_KICKER = getattr(SPEC, 'CTA_KICKER', 'FULL DOCUMENTARY')
@@ -209,13 +210,15 @@ def main():
                 g = np.zeros(int(0.12 * SR), np.float32); voice_parts.append(g); t += 0.12
             g = np.zeros(int(0.3 * SR), np.float32); voice_parts.append(g); t += 0.3
             beat_times.append((bstart if bi else 0.0, t))
-        total = round((t + 0.6) * FPS) / FPS
+        total = round((t + END_TAIL) * FPS) / FPS
         beat_times[-1] = (beat_times[-1][0], total)
         voice = np.concatenate(voice_parts)
         voice = np.pad(voice, (0, max(0, int(total * SR) - len(voice))))[:int(total * SR)]
         music, _ = sf.read(WORK + '/music.wav', dtype='float32')
         m = music[si * 40 * SR: si * 40 * SR + len(voice)].copy()
-        m[:SR] *= np.linspace(0, 1, SR); m[-SR:] *= np.linspace(1, 0, SR)
+        # loop rule: no slow fade-in/out (a fade-out tells viewers 'it is over' and breaks the loop)
+        fi, fo = int(0.15 * SR), int(0.3 * SR)
+        m[:fi] *= np.linspace(0, 1, fi); m[-fo:] *= np.linspace(1, 0, fo)
         voice = VOICE.studio(voice)
         voice *= 0.95 / np.max(np.abs(voice))
         mix = voice + m * 1.0
