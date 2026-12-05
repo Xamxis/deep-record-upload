@@ -21,3 +21,4 @@
 - 2026-12-04 short: Léon Marchand: Nearly 2 Seconds Off a World Record? #shorts → https://www.youtube.com/watch?v=GgWg7HuK_WA
 - 2026-12-04 short: Why Did Bitcoin Just Crash to $50,000? #shorts → https://www.youtube.com/watch?v=RUwZCdof0Jo
 - 2026-12-05 short: 3,302 Billionaires: World Passes 3,000 for First Time #shorts → https://www.youtube.com/watch?v=gljBkbCRfB8
+- 2026-12-05 short: Tesla + SpaceX Merger: A $3.5 Trillion Company? #shorts → https://www.youtube.com/watch?v=FEDKlPkw7YI
