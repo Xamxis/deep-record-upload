@@ -11,7 +11,7 @@ All times are Europe/Vienna. Every run is a fresh session: follow this file step
 5. Do not repeat a topic that is already in `log/topics.md` unless there is major new news on it.
 
 ## Growth rules (from channel stats, 2026-11-27)
-- **Titles:** frame the hook as a question where it fits (best performer so far: "Two Riemann Hypothesis Proofs in One Day? #shorts", 90 % watched). Keep it factual, no clickbait.
+- **Titles:** famous name/keyword first, then the surprise as a question where it fits (best performer so far: "Tesla + SpaceX Merger: A $3.5 Trillion Company? #shorts", 864 views in its first day). Keep it factual, no clickbait.
 - **Comments:** every description gets one concrete question for viewers right before the hashtags, as its own line: `💬 <question>? Tell us in the comments.`
 - **Tags:** always 5–10 tags (topic, names, field, `shorts` for Shorts).
 - **Metadata on every upload:** category **Education** (`category_id` "27"), `default_language` "en", `default_audio_language` "en".
@@ -33,10 +33,22 @@ sh pipeline/setup.sh        # pip deps + voice model (~350 MB, ~1 min)
 ```
 Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropic.com" commit ...`, push with `git -c push.negotiate=true push`.
 
-## S. Short rules for EVERY Deep Record Short (daily, Sunday and extra doc) – updated 2026-12-05
-These rules override anything else in this file that conflicts. They come from the channel's own data (23 Shorts, 2026-11-22 to 12-05, see `log/shorts_performance.md`) plus a web review of Shorts studies (Virlo 10.8k Shorts Oct 2026, quso 108k Shorts, vidIQ, 1of10, YouTube Shorts lead Todd Sherman).
+## S. Short rules for EVERY Deep Record Short (daily, Sunday and extra doc) – updated 2026-12-06
+These rules override anything else in this file that conflicts. They come from the channel's own data (27 Shorts, 2026-11-22 to 12-06, see `log/shorts_performance.md`) plus a web review of Shorts studies (Virlo 10.8k Shorts Oct 2026, quso 108k Shorts, vidIQ, 1of10, YouTube Shorts lead Todd Sherman).
 
-**What the data showed (keep in mind when writing):**
+**Update 2026-12-06 – the first Short built exactly on these rules is the channel's best by far:**
+- **Tesla + SpaceX merger: 864 views and 13 likes in its first day** (27 s) – 2.5× the old record. Its structure is the template for every Short:
+  - frame 1: Elon Musk's face (photo) + "$3.5 TRILLION" + pill "TESLA + SPACEX = ONE COMPANY?" – two world-famous names colliding, one money number;
+  - beat 2: the famous counter-voice with a quote on a photo (Tesla chair: "No agreement yet") – drama, no history;
+  - beat 3: heading "The catch" + 3 short facts on a photo (who owns what, who must vote);
+  - beat 4: "Status now" on a photo, ending on the loop question "So how big would this…";
+  - every beat had a real photo; title = both names first, then the money number as a question.
+- **The name brings the views, retention multiplies them:** Bad Bunny got 348 views with only 43 % viewed (its beat 2 opened with "Spotify Wrapped dropped on December 2." – a date), Buffett got the same views with 93 % viewed. A famous name without good structure still gets tested; a famous name WITH the structure gets pushed.
+- **Bitcoin crash = the counter-example (13 views, 37 s) despite a famous name:** beat 2 opened with "On December 2, agencies said AI companies found…" (date + a cause chain that needs explaining: NSA statement → encryption → crypto), and the last two beats had no photo (plain "Status" card, then an empty end card). Never again: cause chains of more than one step, date openers, photo-less endings.
+- The top 4 hook numbers were all instantly felt without context: money (**$3.5 trillion**, **$150 billion** / 99 %), a record count (**5th time No. 1**), a time span (**167 years**, two proofs in **one day**). Technical numbers (2.05 °C, 23 black holes, 2.9 bn km) did much worse.
+- 3,302 billionaires (41 s, produced before the 25–35 s rule) got 123 views; today's three doc Shorts (26–28 s) are on track. Keep 25–35 s.
+
+**What the data showed earlier (2026-12-05, still valid):**
 - ~85 % of all views come from the Shorts feed. The feed shows a new Short to a small test group first and only pushes it further if those people stay ("viewed vs swiped away", average % viewed). Loops count as new views.
 - Winners: Bad Bunny 348 views (32 s), Warren Buffett 341 (35 s, 95 % viewed, still 72 % watching at the very end), "Two Riemann Proofs in One Day?" 244 (88 %). All three = a world-famous name recognised in the first second + one clear, surprising number.
 - Losers: niche space/science without a famous name (Gaia 33, BepiColombo 28, Pakistan astronaut 43) and explainers that need background (Strait of Hormuz 38 % viewed, Trump/Putin/Xi 33 %).
@@ -45,7 +57,8 @@ These rules override anything else in this file that conflicts. They come from t
 - Studies: for small channels, Shorts under ~30 s get the most views relative to similar Shorts; the 31–45 s band does clearly worse than 15–30 s. The decision to keep watching falls in the first ~2 s, and about half of viewers start with the sound off.
 
 **Rules:**
-1. **Topic – famous beats niche.** Strongly prefer stories built around a name everyone recognises in one second: a world-famous person, company, brand, artist, athlete, country leader, or a famous thing (Bitcoin, Mars, Spotify, the Riemann hypothesis). It must be a story with tension: a record, a surprise, a reversal, a "first ever", a huge loss/gain. Niche science/space only if the hook number is understandable without any background – then name the famous anchor (NASA, Mars, Jupiter, the Sun) in the first sentence. Skip stories that need history to make sense. Hard rule 2 still applies (war/tragedy only if REALLY important, then strictly neutral).
+1. **Topic – famous beats niche.** Strongly prefer stories built around a name everyone recognises in one second: a world-famous person, company, brand, artist, athlete, country leader, or a famous thing (Bitcoin, Mars, Spotify, the Riemann hypothesis). It must be a story with tension: a record, a surprise, a reversal, a "first ever", a huge loss/gain. Niche science/space only if the hook number is understandable without any background – then name the famous anchor (NASA, Mars, Jupiter, the Sun) in the first sentence. Skip stories that need history to make sense, and stories whose point is a cause chain ("A said X, so B happened to C") – one cause, one effect at most.
+   - **Strongest pattern (Tesla + SpaceX, Buffett, Bad Bunny):** famous name(s) + a number everyone feels without context: money ($ billion/trillion, %), a record count ("5th time", "No. 1"), a time span ("167 years", "in one day"). Two famous names meeting/colliding ("A + B = ?", "A vs B") is the best hook of all. Prefer these over technical units (°C, km, light years, data sizes) – if the story only has a technical number, translate it into money, a record or a time span where facts allow. Hard rule 2 still applies (war/tragedy only if REALLY important, then strictly neutral).
 2. **Hook (0–2 s), must also work with the sound off.**
    - Beat 1 is a `big` visual: ONE huge number + `img=` with a real photo of the famous subject (face, object, building). Never a plain background in beat 1.
    - `tag` pill = short curiosity question or contrast, max ~32 chars ("5 TIMES THE WORLD'S NO. 1?", "$150 BILLION. 99% GIVEN AWAY.").
@@ -53,8 +66,9 @@ These rules override anything else in this file that conflicts. They come from t
 3. **Arc: 4 content beats of ~5–8 s each, NO background in beat 2.**
    - Beat 1 (0–6 s): number + name + surprise.
    - Beat 2 (~6–13 s) = **re-hook**: the most surprising consequence or detail, opening with a new number or "And…"/"But…". Beat 2's spoken text must NEVER start with a date, "On <date>…", a launch/history fact or an old year. Dates and sources go into the on-screen `facts` lines; say them later in a sentence if at all.
-   - Beat 3: the twist (rival, catch, reaction, unexpected detail). Background, if needed at all: one short clause here.
-   - Beat 4: status now (`warn=True`) and, as its LAST spoken sentence, the loop line (rule 5).
+     Best re-hook (Tesla, Buffett): a famous second person/organisation reacting, as a `quote` beat on their photo (≤ 8-word quote, e.g. Tesla chair: "No agreement yet").
+   - Beat 3: the twist, as a `facts` beat headed **"The catch"** (or "The twist" / "But…") with max 3 items on a photo: who wins/loses, who must agree, what is still open. Background, if needed at all: one short clause here.
+   - Beat 4: **"Status now"** (`warn=True`) on a photo and, as its LAST spoken sentence, the loop line (rule 5).
 4. **Length 25–35 s** (about 60–85 spoken words), never over 38 s. Short sentences (max ~12 words). Every sentence adds a new fact; cut anything that only explains. `facts` beats: short heading + max 3 items of max ~6 words. Captions show digits (CAPFIX).
 5. **Loop ending, no outro.**
    - The last spoken sentence is a short question (≤ 8 words) that the opening number answers, so the replay feels like the answer: "So how many billionaires are there now?" → loops to "3,302…".
@@ -62,12 +76,12 @@ These rules override anything else in this file that conflicts. They come from t
    - **Doc Shorts (Sunday B6, extra doc E4):** the `cta` card stays (it promotes the doc), but its narration IS the loop line – never `""` (no silent card) and never a spoken doc/follow line.
 6. **Pacing: something visibly changes every 2–4 s.** The caption chunks already change; additionally every beat gets a different photo or layout, never two plain-background beats in a row, at most one `facts` beat without a photo.
 7. **Metadata:**
-   - Title: name/keyword FIRST (within the first ~30 chars), then the surprise as a question or fact, max ~60 chars, ending with "#shorts" (good: "Warren Buffett Dies at 96: Where Do 99% of His Billions Go?", "Bad Bunny Is Spotify's No. 1 for a Record 5th Time?").
+   - Title: name/keyword FIRST (within the first ~30 chars), then the surprise as a question or fact, max ~60 chars, ending with "#shorts". Pattern of the top 3: `<Famous Name(s)> <what happened>: <the number as a question>?` (good: "Tesla + SpaceX Merger: A $3.5 Trillion Company?", "Warren Buffett Dies at 96: Where Do 99% of His Billions Go?", "Bad Bunny Is Spotify's No. 1 for a Record 5th Time?"; weak: "Why Did Bitcoin Just Crash to $50,000?" – starts with "Why", "Earth Passed 2°C…" – technical unit). The hook number of the title must be the same number shown in frame 1.
    - Description: 2–3 sentences, the `Images:` line, "Sources: …", the 💬 comment question line, 3–5 hashtags incl. the main search keyword. (Doc Shorts additionally keep the documentary link lines from section C.)
    - Tags: the exact names people search for (person, project, place, organisation) + `shorts`.
    - Never mention AI, artificial voices or automation (hard rule 1).
 8. **Real photos (mandatory, since 2026-11-30):**
-   - At least 3 of the 4 content beats get a real photo: add `img="<name>"` to the beat visual (works on `big`, `facts`, `quote`). The photo is shown behind the text, darkened, slowly panning, with a small credit line at the bottom. Beat 1 ALWAYS has one (rule 2).
+   - **All 4 content beats get a real photo** (the winners had one on every beat; Bitcoin's photo-less status beats lost everyone): add `img="<name>"` to the beat visual (works on `big`, `facts`, `quote`). The photo is shown behind the text, darkened, slowly panning, with a small credit line at the bottom. Beat 1 ALWAYS has one (rule 2), and beat 4 (status + loop question) must have one too. Only if no licensed photo exists at all may ONE middle beat use the graphic background.
    - Use the beat kind `photo` (`dict(k="photo", cap="<max ~8 words>", img="<name>")`) once per Short for the strongest picture: the photo is bright and only a short label box is shown.
    - Get photos ONLY with `pipeline/images.py` (it filters licenses: public domain, CC0, CC BY, CC BY-SA). Never use images from news sites, Google, social media or stock sites. No AI-generated images.
      ```sh
@@ -80,7 +94,7 @@ These rules override anything else in this file that conflicts. They come from t
    - No photos of private persons, children, accidents or victims (no injured or dead people, no graphic destruction close-ups); no pictures whose main content is someone else's logo or artwork.
    - The description MUST contain the `Images: ...` line (output of `images.py credits`) directly before the `Sources:` line – this credit is required by the CC BY / CC BY-SA licenses.
    - If no fitting licensed photo exists for a beat, leave that beat without `img` (the old graphic background is used). Never skip the license check.
-9. **Self-check before hand-off** (fix and re-render if any fails): `ffprobe` length 25–35 s (max 38); `chk_0_*.png` first frame shows the number on a photo; beat 2's first spoken words are not a date or history; the last spoken words are the loop question; daily Short has no `cta` beat; title starts with the name/keyword.
+9. **Self-check before hand-off** (fix and re-render if any fails): `ffprobe` length 25–35 s (max 38); `chk_0_*.png` first frame shows the number on a photo of the famous subject; every content beat has a photo; beat 2's first spoken words are not a date or history; the last spoken words are the loop question; daily Short has no `cta` beat; title starts with the name/keyword and uses the frame-1 number.
 
 ## A. Daily news Shorts (Mon–Sat, two per day, production task)
 Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2 at ~18:00 (Europe/Vienna). Each slot has its own production run (slot 1 ~10:00, slot 2 ~15:30) and its own upload run.
@@ -110,6 +124,13 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
 2. Research deeply (20–30 searches/fetches). Collect exact figures, dates, quotes (<15 words) and both sides of any debate.
 3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
    - Length **10–30 minutes, chosen by the topic**: as long as the story has real, sourced substance, never padded (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats; 15 min ≈ 2,200 words / ~9–11 chapters / ~70 beats; 30 min ≈ 4,300 words / ~16 chapters / ~130 beats). Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
+   - **Doc structure from the channel's data (2026-12-06, see `log/shorts_performance.md`, section Docs).** All 4 docs so far are weak (1–43 views, only 11–18 % watched). Half of the viewers are gone by ~0:30 and ~75 % by ~1:00 (Mathocalypse, New World Order). In the 2°C doc the first minute was: number → title card → "In this documentary" list → chapter card "01" → "Who measured it" (methodology). That is exactly the part people leave in. The doc with the best watch time (New World Order, 5:35 average) was built around world-famous names (Trump, Putin, Xi). Doc views come from **YouTube search** and subscribers, almost none from our Shorts. So, like the Shorts:
+     - **First 60 seconds = Short structure:** beat 1 = `big` hook number (money, record or time span – section S rule 1) and a first spoken sentence ≤ 12 words with the famous name AND the surprise; beat 2 = re-hook (biggest consequence or a famous voice's `quote`); beat 3 = the central question of the film in one sentence + what the viewer will know at the end. Only THEN the `cover` title card (max ~5 s).
+     - **Never in the first 60 s:** an "In this documentary" agenda list, a "note on what you will see"/disclaimer beat, methodology ("who measured it", data sources, baselines), dates as the first words, history. (The example script's intro beats 3–4 are an old pattern: do NOT copy them.) Sources and methods go into the chapters later and into the Fact Check.
+     - **Chapter 1 starts with the most dramatic part** of the story (the conflict, the record, the famous people), not with background. Background comes in short doses later, each time answering a question the film has just asked.
+     - **Chapters open with a question, not a label:** the chapter card stays ≤ 3 s, and its narration is a question ("So why did it come eight years early?"), not "Chapter one. The record."
+     - **Famous names on screen:** build the story around the world-famous people/organisations involved; name them early and come back to them (quote beats with their exact words).
+     - **Title for search:** the exact phrase people type into YouTube (famous name/topic keyword) in the first ~40 chars, then the question (good: "Riemann Hypothesis Proved After 167 Years? …"). The same keyword in the first description sentence and in the first 3 tags.
    - Open with a cold open: the strongest moment/question in the first 15 s; keep the `Intro` chapter under ~40 s.
    - The first 30 seconds show the most surprising fact and the central question of the film, before any background or history.
    - Every 60–90 seconds a new open question or reveal, so viewers keep watching.
@@ -136,7 +157,7 @@ A separate run checks Mon–Sat at ~12:00 whether a REALLY big topic is dominati
 3. **If YES – reserve the slot immediately** (so the 15:30 slot-2 run skips): append `- <DATE> PLANNED: <topic>` to `log/extra_docs.md`, commit + push right away.
 4. Produce like section B, with these differences:
    - Job dir `/home/claude/jobs/<DATE>-extra/`. Research 12–20 searches/fetches.
-   - Length **5 to 10 minutes, never over 10:00** (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats). Cold open, intro ≤ 40 s, a new question/reveal every 60–90 s, last chapter "Fact Check"/sources. If `make_doc.sh` reports > 10:00, trim and rebuild.
+   - Length **5 to 10 minutes, never over 10:00** (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats). Same doc structure rules as B3 (first 60 s = Short structure, no agenda/disclaimer/methodology at the start, chapters open with a question, search title). Cold open, intro ≤ 40 s, a new question/reveal every 60–90 s, last chapter "Fact Check"/sources. If `make_doc.sh` reports > 10:00, trim and rebuild.
    - Thumbnail as in B5. Three Shorts about this documentary exactly like B6 (same CTA card style, section S rules, real photos).
    - Hand-off (section C) with orders **2 (doc, with thumbnail), 3, 4, 5 (Shorts with `{DOC_LINK}`)** – order 1 is the 12:00 Short. Doc `"drive_name": "<DATE> Extra-Doku - <Title>"`.
    - Append `- <DATE> EXTRA-DOC: <topic> (<main numbers>)` to `log/topics.md`, change today's line in `log/extra_docs.md` to `- <DATE> DONE: <topic>`. Commit + push, check the raw URLs return 200. Do NOT upload: the 18:00 upload run publishes it.
