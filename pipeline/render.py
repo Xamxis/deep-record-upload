@@ -1,7 +1,7 @@
 import sys, os, json, math, random, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-WORK = os.environ.get('WORK', os.getcwd()); PIPE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, WORK)
+WORK = os.environ.get('WORK', os.getcwd()); PIPE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, WORK); sys.path.insert(1, PIPE)
 try:
     import script
 except ImportError:
@@ -81,6 +81,26 @@ def background(ch):
     out = np.array(img.convert('RGB'))
     _bg_cache[ch] = (out, (x0 + ch * (seg + 8), seg, y))
     return _bg_cache[ch]
+
+_hdr_cache = {}
+def header_layer(ch):
+    """Only the header line + chapter bar (RGBA float), drawn on top of photo/clip backgrounds."""
+    if ch in _hdr_cache:
+        return _hdr_cache[ch]
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d3 = ImageDraw.Draw(lay)
+    name = script.CHAPTERS[ch].upper()
+    label = (getattr(script, 'INTRO_LABEL', 'INTRO') if ch == 0 else f"{getattr(script, 'CH_LABEL', 'CH')} {ch:02d}  ·  {name}")
+    d3.ellipse([70, 62, 86, 78], fill=AMBER)
+    d3.text((102, 54), label, font=font('semi', 26), fill=(220, 224, 236), stroke_width=2, stroke_fill=(0, 0, 0, 120))
+    f = font('semi', 24); tw = d3.textlength(script.TITLE, font=f)
+    d3.text((W - 70 - tw, 56), script.TITLE, font=f, fill=(255, 255, 255, 150), stroke_width=2, stroke_fill=(0, 0, 0, 100))
+    n = len(script.CHAPTERS); x0, x1, y = 70, W - 70, 1028
+    seg = (x1 - x0 - (n - 1) * 8) / n
+    for i in range(n):
+        col = (255, 255, 255, 130) if i < ch else (255, 255, 255, 60)
+        d3.rounded_rectangle([x0 + i * (seg + 8), y, x0 + i * (seg + 8) + seg, y + 5], radius=2, fill=col)
+    _hdr_cache[ch] = El(lay, 0, 0, -1.0, rise=0)
+    return _hdr_cache[ch]
 
 # ---------- text helpers ----------
 def wrap(text, f, maxw, draw):
@@ -344,6 +364,14 @@ def layout(v, dur):
         E.append(El(hi_im, UX, UY, 0.7, rise=0))
         el, _ = text_el(v['cap'], font('med', 40), WHITE, W / 2, 925, 0.5, align='center', maxw=1700)
         E.append(el)
+    elif k == 'photo':
+        # the photo/clip is the star: short label box bottom-left (above the credit + chapter bar)
+        f = font('bold', 46)
+        _, h = text_el(v.get('cap', ''), f, WHITE, 0, 0, 0, maxw=1100, spacing=1.15)
+        y = 960 - h
+        el, h = text_el(v.get('cap', ''), f, WHITE, 120, y, 0.4, maxw=1100, spacing=1.15)
+        E.append(rect_el(90, y - 22, min(1200, el.arr.shape[1] + 70), h + 40, (8, 10, 20, 200), 0.3, radius=16))
+        E.append(rect_el(90, y - 22, 9, h + 40, AMBER + (255,), 0.3, radius=3)); E.append(el)
     elif k == 'sources':
         el, h = text_el('Sources', font('dbold', 72), WHITE, 150, 130, 0.15)
         E.append(el)
@@ -379,9 +407,46 @@ def compose(base, E, t, out_alpha=1.0):
         fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - aa) + sub[..., :3] * aa
     return fr.astype(np.uint8)
 
+def flatten(E, t):
+    """Elements at time t as one premultiplied layer (color, alpha) -> fast per-frame blend over moving media."""
+    C = np.zeros((H, W, 3), np.float32); A = np.zeros((H, W, 1), np.float32)
+    for e in E:
+        p = ease((t - e.at) / 0.55)
+        if p <= 0:
+            continue
+        y = e.y + int(round((1 - p) * e.rise)); h, w = e.arr.shape[:2]
+        y0, y1, x0, x1 = max(y, 0), min(y + h, H), max(e.x, 0), min(e.x + w, W)
+        if y1 <= y0 or x1 <= x0:
+            continue
+        sub = e.arr[y0 - y:y1 - y, x0 - e.x:x1 - e.x]
+        a = sub[..., 3:4] / 255.0 * p
+        C[y0:y1, x0:x1] = C[y0:y1, x0:x1] * (1 - a) + sub[..., :3] * a
+        A[y0:y1, x0:x1] = A[y0:y1, x0:x1] * (1 - a) + a
+    return C, A
+
+def load_media(i, v):
+    import media as M
+    path = M.resolve(WORK, v)
+    if not path:
+        return None
+    try:
+        return M.Media(path, W, H, 0.9 if v['k'] == 'photo' else 0.4, 'doc', i)
+    except Exception as ex:
+        print(f'WARNING: photo/clip {path!r} not usable ({ex}); beat {i} uses the graphic background', flush=True)
+        return None
+
 def render_beat(i, b, dur, out, sample_times=None, cofs=0.0, clen=None):
     base, (bx, bw, by) = background(b['ch'])
     E = layout(b['v'], dur)
+    med = load_media(i, b['v'])
+    if med is not None:
+        ov = [header_layer(b['ch'])]           # header + credit never fade: blended into the background
+        if med.credit:
+            cr = Image.new('RGBA', (900, 40), (0, 0, 0, 0)); dc = ImageDraw.Draw(cr)
+            tw = dc.textlength(med.credit, font=font('reg', 22))
+            dc.text((900 - tw, 6), med.credit, font=font('reg', 22), fill=(225, 228, 238, 190), stroke_width=2, stroke_fill=(0, 0, 0, 140))
+            ov.append(El(cr, W - 70 - 900, 982, -1.0, rise=0))
+        return render_media_beat(i, b, dur, out, med, E, flatten(ov, 1.0), (bx, bw, by), sample_times, cofs, clen)
     nf = int(round(dur * FPS))
     settle = max(e.at for e in E) + 0.6
     fade = 0.3
@@ -411,6 +476,44 @@ def render_beat(i, b, dur, out, sample_times=None, cofs=0.0, clen=None):
         fr[by:by + 5, int(bx):int(bx + bw * frac)] = AMBER
         p.stdin.write(fr.tobytes())
     p.stdin.close()
+    if p.wait() == 0:
+        os.replace(tmp, out)
+    else:
+        raise SystemExit(f'ffmpeg failed on beat {i}')
+
+def render_media_beat(i, b, dur, out, med, E, ov, bar, sample_times, cofs, clen):
+    bx, bw, by = bar
+    nf = int(round(dur * FPS))
+    settle = max([e.at for e in E] + [0]) + 0.6
+    oC, oA = ov
+    bgf = lambda t: med.frame(t, dur) * (1 - oA) + oC
+    fade = 0.3
+    if sample_times is not None:
+        for st in sample_times:
+            Image.fromarray(compose(bgf(st), E, st)).save(out.replace('.mp4', f'_{st:.1f}.png'))
+        med.close(); return
+    tmp = out[:-4] + '.part.mp4'
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+           '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-g', '60', tmp]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    still = None
+    for fi in range(nf):
+        t = fi / FPS
+        tl = dur - t
+        bg = bgf(t)
+        if t < settle:
+            fr = compose(bg, E, t)
+        elif tl < fade and b['v']['k'] not in ('chapter',):
+            fr = compose(bg, E, t, out_alpha=max(tl / fade, 0))
+        else:
+            if still is None:
+                still = flatten(E, settle + 1)
+            C, A = still
+            fr = np.clip(bg * (1 - A) + C, 0, 255).astype(np.uint8)
+        frac = min(1.0, (cofs + (fi + 1) / FPS) / clen) if clen else (fi + 1) / nf
+        fr[by:by + 5, int(bx):int(bx + bw * frac)] = AMBER
+        p.stdin.write(fr.tobytes())
+    p.stdin.close(); med.close()
     if p.wait() == 0:
         os.replace(tmp, out)
     else:

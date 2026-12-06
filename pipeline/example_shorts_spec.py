@@ -6,6 +6,8 @@
 # Photos (section S rule 8): download with pipeline/images.py into <job>/img/<name>.jpg,
 # then add img="<name>" to a beat visual, e.g. dict(k="big", big="1,000,000", cap="...", img="starlink"),
 # and use one dict(k="photo", cap="Short label (archive)", img="<name>") beat per Short.
+# Video clips (section S rule 8, since 2026-12-06): images.py search "<subject>" nasa-video / commons-video, then
+# images.py get "<id>" <job>/img/<name>.mp4 [start_s] [len_s]  ->  use vid="<name>" instead of img= (at least one clip per Short).
 CTA_KICKER = 'DEEP RECORD'
 GLYPHS = ['1,000,000', '600 km', '2038', '2040', '●', '■', '17,000', '+']
 CTA_TITLE = 'ONE STORY.\nEVERY DAY.'

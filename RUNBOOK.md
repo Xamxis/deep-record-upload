@@ -80,21 +80,24 @@ These rules override anything else in this file that conflicts. They come from t
    - Description: 2–3 sentences, the `Images:` line, "Sources: …", the 💬 comment question line, 3–5 hashtags incl. the main search keyword. (Doc Shorts additionally keep the documentary link lines from section C.)
    - Tags: the exact names people search for (person, project, place, organisation) + `shorts`.
    - Never mention AI, artificial voices or automation (hard rule 1).
-8. **Real photos (mandatory, since 2026-11-30):**
-   - **All 4 content beats get a real photo** (the winners had one on every beat; Bitcoin's photo-less status beats lost everyone): add `img="<name>"` to the beat visual (works on `big`, `facts`, `quote`). The photo is shown behind the text, darkened, slowly panning, with a small credit line at the bottom. Beat 1 ALWAYS has one (rule 2), and beat 4 (status + loop question) must have one too. Only if no licensed photo exists at all may ONE middle beat use the graphic background.
-   - Use the beat kind `photo` (`dict(k="photo", cap="<max ~8 words>", img="<name>")`) once per Short for the strongest picture: the photo is bright and only a short label box is shown.
-   - Get photos ONLY with `pipeline/images.py` (it filters licenses: public domain, CC0, CC BY, CC BY-SA). Never use images from news sites, Google, social media or stock sites. No AI-generated images.
+8. **Real photos AND real video clips (mandatory; photos since 2026-11-30, clips since 2026-12-06, decision Timon):**
+   - **All 4 content beats get a real photo or video clip** (the winners had one on every beat; Bitcoin's photo-less status beats lost everyone): add `img="<name>"` (photo) or `vid="<name>"` (video clip) to the beat visual (works on `big`, `facts`, `quote`, `photo`). It is shown behind the text, darkened (photos slowly pan, clips play), with a small credit line at the bottom. Beat 1 ALWAYS has one (rule 2), and beat 4 (status + loop question) must have one too. Only if nothing licensed exists at all may ONE middle beat use the graphic background.
+   - **At least one beat per Short is a real video clip** whenever a fitting licensed clip exists (moving pictures hold viewers better than stills): best as the `photo` beat (`dict(k="photo", cap="<max ~8 words>", vid="<name>")`, bright with a short label) or behind beat 2/3. Beat 1 may be a clip too if the famous subject is clearly recognisable in its first frame; otherwise keep the face photo in beat 1.
+   - Use the beat kind `photo` (`dict(k="photo", cap="<max ~8 words>", img="<name>")` or with `vid=`) once per Short for the strongest picture: bright, only a short label box is shown.
+   - Get photos and clips ONLY with `pipeline/images.py` (it filters licenses: public domain, CC0, CC BY, CC BY-SA). Never use images or videos from news sites, Google, YouTube, TV broadcasts, social media or stock sites. No AI-generated images or videos.
      ```sh
-     python3 pipeline/images.py search "<subject>" [commons|nasa]     # list candidates (id, size, license, author)
-     python3 pipeline/images.py get "<id>" <job>/img/<name>.jpg       # download + credit json
-     python3 pipeline/images.py credits <job>/img                     # "Images: ..." line for the description
+     python3 pipeline/images.py search "<subject>" [commons|nasa]                 # photos: id, size, license, author
+     python3 pipeline/images.py get "<id>" <job>/img/<name>.jpg                   # download photo + credit json
+     python3 pipeline/images.py search "<subject>" [commons-video|nasa-video]     # clips: id, size, duration, license, author
+     python3 pipeline/images.py get "<id>" <job>/img/<name>.mp4 [start_s] [len_s] # cut a silent clip (default 0 s, max 20 s)
+     python3 pipeline/images.py credits <job>/img                                 # "Images: ..." line (photos + clips)
      ```
-     Wikimedia's API is heavily rate-limited (the script waits automatically): plan ~4–6 searches per Short, search in English with the concrete subject (person, spacecraft, building, place, organisation). NASA (`nasa`) is best for space, Earth and science pictures.
-   - The photo must show the real subject (the person, object, place or organisation of the story). If it is an older or similar picture (e.g. an earlier launch of the same rocket), the on-screen text must not claim it is the new event; in a `photo` beat add "(archive)" to the label.
-   - No photos of private persons, children, accidents or victims (no injured or dead people, no graphic destruction close-ups); no pictures whose main content is someone else's logo or artwork.
-   - The description MUST contain the `Images: ...` line (output of `images.py credits`) directly before the `Sources:` line – this credit is required by the CC BY / CC BY-SA licenses.
-   - If no fitting licensed photo exists for a beat, leave that beat without `img` (the old graphic background is used). Never skip the license check.
-9. **Self-check before hand-off** (fix and re-render if any fails): `ffprobe` length 25–35 s (max 38); `chk_0_*.png` first frame shows the number on a photo of the famous subject; every content beat has a photo; beat 2's first spoken words are not a date or history; the last spoken words are the loop question; daily Short has no `cta` beat; title starts with the name/keyword and uses the frame-1 number.
+     Wikimedia's API and file server are heavily rate-limited (the script waits automatically; a clip download can take 1–2 min or fail with 429 – then try another clip or NASA, or use a photo). Plan ~4–6 photo searches + 1–3 clip searches per Short, search in English with the concrete subject. NASA (`nasa`, `nasa-video`) is best for space, Earth and science; Commons video has public-domain US-government footage (NASA, NOAA, military, White House), CC events, sports, cities, nature. Pick a `start_s` where the action is (look at 2–3 frames: `ffmpeg -ss <t> -i <job>/img/<name>.mp4 -frames:v 1 f.png`). Clip length should be ≥ the beat length (~5–8 s); shorter clips loop.
+   - The photo/clip must show the real subject (the person, object, place or organisation of the story). If it is older or similar footage (e.g. an earlier launch of the same rocket), the on-screen text must not claim it is the new event; in a `photo` beat add "(archive)" to the label.
+   - Clips are always silent (the script removes the audio). No clips with burned-in text from another channel/broadcaster, watermarks or logos as the main content; no clips of private persons, children, accidents or victims (no injured or dead people, no graphic destruction).
+   - The description MUST contain the `Images: ...` line (output of `images.py credits`, it covers photos AND clips) directly before the `Sources:` line – this credit is required by the CC BY / CC BY-SA licenses.
+   - If no fitting licensed photo/clip exists for a beat, leave that beat without `img`/`vid` (the old graphic background is used). Never skip the license check.
+9. **Self-check before hand-off** (fix and re-render if any fails): `ffprobe` length 25–35 s (max 38); `chk_0_*.png` first frame shows the number on a photo/clip of the famous subject; every content beat has a photo or clip, at least one beat is a clip if a licensed one exists; beat 2's first spoken words are not a date or history; the last spoken words are the loop question; daily Short has no `cta` beat; title starts with the name/keyword and uses the frame-1 number.
 
 ## A. Daily news Shorts (Mon–Sat, two per day, production task)
 Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2 at ~18:00 (Europe/Vienna). Each slot has its own production run (slot 1 ~10:00, slot 2 ~15:30) and its own upload run.
@@ -109,7 +112,7 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
    - `CTA_KICKER='DEEP RECORD'`, `CTA_TITLE='ONE STORY.\nEVERY DAY.'`, `CTA_SUB='A new story every day'` (must still be defined in the spec file, but the card is not used because there is no `cta` beat)
    - `GLYPHS` = 6–8 short numbers/words from the story (background decoration).
    - `TTS_FIX` for names/abbreviations the voice may mispronounce; `CAPFIX` = (spoken words, caption digits) pairs so captions show digits.
-3. Photos: pick and download them with `pipeline/images.py` into `<job>/img/` (section S, rule 8), then add `img=` to the beats.
+3. Photos and clips: pick and download them with `pipeline/images.py` into `<job>/img/` (section S, rule 8), then add `img=` / `vid=` to the beats.
    Render: `WORK=<job> python3 pipeline/music.py && WORK=<job> python3 pipeline/shorts.py`
    Output: `<job>/shorts/Deep_Record_<slug>.mp4`. Look at the `chk_0_*.png` frames (Read tool) – fix overflow/typos and re-render if needed. Run the self-check (section S rule 9).
 4. Hand off to the upload task: see section C (type `short`, order = slot number).
@@ -130,6 +133,12 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~12:00, slot 2
      - **Chapter 1 starts with the most dramatic part** of the story (the conflict, the record, the famous people), not with background. Background comes in short doses later, each time answering a question the film has just asked.
      - **Chapters open with a question, not a label:** the chapter card stays ≤ 3 s, and its narration is a question ("So why did it come eight years early?"), not "Chapter one. The record."
      - **Famous names on screen:** build the story around the world-famous people/organisations involved; name them early and come back to them (quote beats with their exact words).
+     - **Real photos and video clips in the doc (mandatory since 2026-12-06, decision Timon).** Docs used to be text cards only – now they look like the Shorts. Same tools and license rules as section S rule 8 (files in `<job>/img/`, `img="<name>"` photo / `vid="<name>"` clip on the beat visual). Works on `big`, `quote`, `facts`, `cover`, `chapter` and the doc `photo` kind (`dict(k="photo", cap="<short label>", img=/vid=...)`: the picture fills the screen, small label box bottom-left). Keep `map`, `usmap`, `timeline`, `table`, `split`, `three` and `sources` graphic (no img/vid).
+       - Beat 1 (hook number) ALWAYS on a photo or clip of the famous subject; the first 60 s have a picture on every beat.
+       - After that: at least every second beat has a photo or clip, and every chapter has at least one video clip where a licensed one exists, plus 1–2 `photo` beats per chapter for the strongest pictures. Never three graphic-only beats in a row.
+       - Budget: ~15–25 photo searches + ~5–10 clip searches per Sunday doc (extra doc: about half). Reuse a good clip with different `start_s` cuts rather than show the same seconds twice.
+       - Doc description: add the `Images: ...` line (`images.py credits <job>/img`, covers photos + clips of the doc) directly before the `Sources:` line.
+       - Rendering: `make_doc.sh` renders 4 beat ranges in parallel; clip beats are slower (~1.5× real time per range). Look at frames of 3–4 photo/clip beats (`ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png`) for readability.
      - **Title for search:** the exact phrase people type into YouTube (famous name/topic keyword) in the first ~40 chars, then the question (good: "Riemann Hypothesis Proved After 167 Years? …"). The same keyword in the first description sentence and in the first 3 tags.
    - Open with a cold open: the strongest moment/question in the first 15 s; keep the `Intro` chapter under ~40 s.
    - The first 30 seconds show the most surprising fact and the central question of the film, before any background or history.
@@ -173,7 +182,7 @@ Copy files to `out/pending/` in the repo:
  "tags": ["...", "..."], "thumbnail": null, "drive_name": "<DATE> Short - <Topic>"}
 ```
 Doc: `"type": "doc"`, `"thumbnail": "<file>.png"`, `"drive_name": "<DATE> Doku - <Title>"`. Titles ≤ 100 chars, Shorts titles end with `#shorts`.
-Descriptions: Shorts follow section S (2–3 sentences); docs 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday and extra doc, section E): they must be about that same day's documentary. Description starts with these two lines:
+Descriptions: Shorts follow section S (2–3 sentences); docs 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + `Images:` line (photo/clip credits) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday and extra doc, section E): they must be about that same day's documentary. Description starts with these two lines:
 `▶ WATCH THE FULL DOCUMENTARY: <doc title>` then `{DOC_LINK}` on its own line, and repeat `▶ Full documentary: {DOC_LINK}` after the summary text.
 Upload order is strict: the doc (order 1) first, then replace every `{DOC_LINK}` with `https://www.youtube.com/watch?v=<doc video id>`. If the doc upload fails, do NOT upload its Shorts; keep them in pending and report.
 Commit + push. Then verify each raw URL returns 200:

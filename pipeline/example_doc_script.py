@@ -1,4 +1,6 @@
 # "GTA 6 - The Real Consequences of a Virtual World"
+# Since 2026-12-06: real photos/clips on beats via img="<name>" / vid="<name>" (files from pipeline/images.py in <job>/img/),
+# and the doc kind dict(k="photo", cap=..., img=/vid=...). Do NOT copy this example's intro beats 3-4 (agenda list, note) - RUNBOOK B3.
 TITLE = "GTA 6: REAL CONSEQUENCES"
 CHAPTERS = [
     "Intro", "The Phenomenon", "The Hype Machine", "Delays & Dominoes", "The Workers",

@@ -36,34 +36,8 @@ def header_layer(tag):
     d.rounded_rectangle([60, 96, W - 60, 102], radius=3, fill=(255, 255, 255, 40))
     return np.array(lay).astype(np.float32)
 
-# ---------------- photos (pipeline/images.py) ----------------
-class Photo:
-    """Cover-cropped photo with a slow pan (Ken Burns), darkened so text stays readable."""
-    def __init__(self, name, dim, seed):
-        path = name if os.path.isabs(name) else f'{WORK}/img/{name}'
-        if not os.path.splitext(path)[1]:
-            path += '.jpg'
-        meta = os.path.splitext(path)[0] + '.json'
-        self.credit = json.load(open(meta))['credit'] if os.path.exists(meta) else ''
-        im = Image.open(path).convert('RGB')
-        self.horiz = im.width / im.height > W / H          # wide photo -> pan sideways
-        over = 1.10                                         # 10 % larger than the frame -> room to pan
-        sc = max(W * over / im.width, H * over / im.height)
-        im = im.resize((int(im.width * sc + 0.5), int(im.height * sc + 0.5)), Image.LANCZOS)
-        a = np.array(im).astype(np.float32)
-        # darkening: overall dim + stronger at top (header) and bottom (captions)
-        yy = np.linspace(0, 1, a.shape[0])[:, None, None]
-        g = dim * (1 - 0.55 * np.clip((0.16 - yy) / 0.16, 0, 1) - 0.6 * np.clip((yy - 0.55) / 0.45, 0, 1) ** 1.4)
-        self.a = np.clip(a * g, 0, 255)
-        self.dir = 1 if seed % 2 else -1
-    def frame(self, p):
-        h, w = self.a.shape[:2]
-        p = p if self.dir > 0 else 1 - p
-        if self.horiz:
-            x = int(round((w - W) * p)); y = (h - H) // 2
-        else:
-            x = (w - W) // 2; y = int(round((h - H) * p))
-        return self.a[y:y + H, x:x + W]
+# ---------------- photos + video clips (pipeline/images.py, pipeline/media.py) ----------------
+import media as M
 
 def with_header(fr, hdr):
     a = hdr[..., 3:4] / 255.0
@@ -230,10 +204,11 @@ def main():
         hdr = header_layer(S['tag'])
         layouts = [layout(v, e - s) for (v, _), (s, e) in zip(S['beats'], beat_times)]
         def load_photo(bi, v):
-            if not v.get('img'): return None
-            try: return Photo(v['img'], 0.85 if v['k'] == 'photo' else 0.42, bi)
+            path = M.resolve(WORK, v)
+            if not path: return None
+            try: return M.Media(path, W, H, 0.85 if v['k'] == 'photo' else 0.42, 'short', bi)
             except Exception as ex:
-                print(f'WARNING: photo {v["img"]!r} not usable ({ex}); beat {bi} uses the graphic background', flush=True)
+                print(f'WARNING: photo/clip {path!r} not usable ({ex}); beat {bi} uses the graphic background', flush=True)
                 return None
         photos = [load_photo(bi, v) for bi, (v, _) in enumerate(S['beats'])]
         for bi, ph in enumerate(photos):
@@ -248,7 +223,7 @@ def main():
             ph = photos[bi]
             if ph is None: return base
             s_, e_ = beat_times[bi]
-            return with_header(ph.frame(min(1.0, lt / max(e_ - s_, 0.1))), hdr)
+            return with_header(ph.frame(lt, e_ - s_), hdr)
         nf = int(round(total * FPS))
         tmp = f'{WORK}/shorts/{S["slug"]}.v.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
