@@ -22,3 +22,7 @@
 - 2026-12-04 short: Why Did Bitcoin Just Crash to $50,000? #shorts → https://www.youtube.com/watch?v=RUwZCdof0Jo
 - 2026-12-05 short: 3,302 Billionaires: World Passes 3,000 for First Time #shorts → https://www.youtube.com/watch?v=gljBkbCRfB8
 - 2026-12-05 short: Tesla + SpaceX Merger: A $3.5 Trillion Company? #shorts → https://www.youtube.com/watch?v=FEDKlPkw7YI
+- 2026-12-06 doc: Earth Just Passed 2°C for a Whole Month. What Happens Now? → https://www.youtube.com/watch?v=9I7r19uvQe0
+- 2026-12-06 short: Earth Passed 2°C for a Whole Month for the First Time? #shorts → https://www.youtube.com/watch?v=lcfxJk4D9t0
+- 2026-12-06 short: 2°C Month Came 8 Years Early: Is Warming Speeding Up? #shorts → https://www.youtube.com/watch?v=FDWZQTl8-vU
+- 2026-12-06 short: Strongest El Niño Since 1950: A 'Planetary Pressure Cooker'? #shorts → https://www.youtube.com/watch?v=d2lF0qpATOM
