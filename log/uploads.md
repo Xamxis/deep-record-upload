@@ -26,3 +26,4 @@
 - 2026-12-06 short: Earth Passed 2°C for a Whole Month for the First Time? #shorts → https://www.youtube.com/watch?v=lcfxJk4D9t0
 - 2026-12-06 short: 2°C Month Came 8 Years Early: Is Warming Speeding Up? #shorts → https://www.youtube.com/watch?v=FDWZQTl8-vU
 - 2026-12-06 short: Strongest El Niño Since 1950: A 'Planetary Pressure Cooker'? #shorts → https://www.youtube.com/watch?v=d2lF0qpATOM
+- 2026-12-07 short: Nvidia's Jensen Huang: $11 Billion Lost in One Day? #shorts → https://www.youtube.com/watch?v=AhwYfMBYAxw
