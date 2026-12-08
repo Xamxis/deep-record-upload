@@ -1,0 +1,41 @@
+name: Statistik (Zapier)
+
+# Every 2nd day at 0:00 Vienna. GitHub cron is UTC: 22:00 UTC = 0:00 summer, 23:00 UTC = 0:00 winter.
+# tools/stats.py runs only for the matching variant and only on every second day.
+on:
+  schedule:
+    - cron: "0 22,23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Probelauf: alles lesen, nichts schreiben"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deep-record-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "mcp==1.30.0"
+      - name: Statistik
+        env:
+          ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.dry_run }}" = "true" ]; then python3 tools/stats.py --dry-run; else python3 tools/stats.py --force; fi
+          else
+            python3 tools/stats.py
+          fi
