@@ -29,3 +29,4 @@
 - 2026-12-07 short: Nvidia's Jensen Huang: $11 Billion Lost in One Day? #shorts → https://www.youtube.com/watch?v=AhwYfMBYAxw
 - 2026-12-07 short: TSMC Pledges Another $100 Billion for America? #shorts → https://www.youtube.com/watch?v=R2to93vsGII
 - 2026-12-08 short: Tesla + SpaceX Merger Called Off: A $170 Billion Loss? #shorts → https://www.youtube.com/watch?v=Nb9NAN-KZwo
+- 2026-12-08 short: New York Times Buys Letterboxd: A $330 Million Movie App? #shorts → https://www.youtube.com/watch?v=72R7_bOggNM
