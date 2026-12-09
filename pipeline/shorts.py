@@ -213,7 +213,7 @@ def main():
         def load_photo(bi, v):
             path = M.resolve(WORK, v)
             if not path: return None
-            try: return M.Media(path, W, H, 0.85 if v['k'] == 'photo' else 0.42, 'short', bi)
+            try: return M.Media(path, W, H, 0.85 if v['k'] == 'photo' else (0.24 if v['k'] in C.KINDS else 0.42), 'short', bi)
             except Exception as ex:
                 print(f'WARNING: photo/clip {path!r} not usable ({ex}); beat {bi} uses the graphic background', flush=True)
                 return None

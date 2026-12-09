@@ -451,7 +451,7 @@ def load_media(i, v):
     if not path:
         return None
     try:
-        return M.Media(path, W, H, 0.9 if v['k'] == 'photo' else 0.4, 'doc', i)
+        return M.Media(path, W, H, 0.9 if v['k'] == 'photo' else (0.24 if v['k'] in ('bars', 'line', 'pie', 'compare') else 0.4), 'doc', i)
     except Exception as ex:
         print(f'WARNING: photo/clip {path!r} not usable ({ex}); beat {i} uses the graphic background', flush=True)
         return None
