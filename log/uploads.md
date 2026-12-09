@@ -30,3 +30,4 @@
 - 2026-12-07 short: TSMC Pledges Another $100 Billion for America? #shorts → https://www.youtube.com/watch?v=R2to93vsGII
 - 2026-12-08 short: Tesla + SpaceX Merger Called Off: A $170 Billion Loss? #shorts → https://www.youtube.com/watch?v=Nb9NAN-KZwo
 - 2026-12-08 short: New York Times Buys Letterboxd: A $330 Million Movie App? #shorts → https://www.youtube.com/watch?v=72R7_bOggNM
+- 2026-12-09 short: GTA 6 Made $5 Billion in 12 Days? #shorts → https://www.youtube.com/watch?v=5RqF70aey8g
