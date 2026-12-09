@@ -4,7 +4,8 @@ name: Statistik (Zapier)
 # tools/stats.py runs only for the matching variant and only on every second day.
 on:
   schedule:
-    - cron: "0 22,23 * * *"
+    - cron: "0 22 * * *"   # 0:00 Vienna in summer
+    - cron: "0 23 * * *"   # 0:00 Vienna in winter
   workflow_dispatch:
     inputs:
       dry_run:

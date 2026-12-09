@@ -67,6 +67,8 @@ def decide_slot(args):
     now = dt.datetime.now(dt.timezone.utc)
     if args.slot != "auto":
         return args.slot
+    if os.environ.get("EVENT") == "push":
+        return None          # decided after git state is known (see slot_for_push)
     sched = os.environ.get("SCHEDULE", "").strip()
     if sched:
         s = slot_from_schedule(sched, now)
@@ -75,6 +77,28 @@ def decide_slot(args):
             sys.exit(0)
         return s
     return "midday" if now.astimezone(VIE).hour < 16 else "evening"
+
+
+def slot_for_push(date):
+    """Started by a production push to out/pending: pick the slot the new files belong to and
+    sleep until its time (13:53 / 17:53 Vienna), so the upload is on time even when GitHub's cron is late."""
+    now = dt.datetime.now(VIE)
+    wd = now.weekday()
+    for slot, (h, m) in (("midday", (13, 53)), ("evening", (17, 53))):
+        if slot == "evening" and wd == 6:
+            continue
+        if slot == "midday" and now.hour >= 18:
+            continue
+        state = plan(slot, date)[0]
+        if state == "ready":
+            start = now.replace(hour=h, minute=m, second=0, microsecond=0)
+            secs = (start - now).total_seconds()
+            if secs > 0:
+                say(f"Push erkannt: Slot {slot}, warte bis {start:%H:%M} Wien ({secs / 60:.0f} Min) …")
+                time.sleep(secs)
+            return slot
+    say("Push erkannt, aber nichts für einen Upload-Slot bereit → nichts zu tun.")
+    sys.exit(0)
 
 
 # ---------------------------------------------------------------- repo state
@@ -301,6 +325,8 @@ async def main():
     dry = args.dry_run
     slot = decide_slot(args)
     date = args.date or dt.datetime.now(VIE).date().isoformat()
+    if slot is None:
+        slot = slot_for_push(date)
     say(f"Deep Record Upload – {date}, Slot {'14:00' if slot == 'midday' else '18:00'} (Wien)" + (" – DRY RUN" if dry else ""))
 
     async with Zapier() as z:

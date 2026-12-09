@@ -1,11 +1,18 @@
 name: Upload (Zapier)
 
-# Vienna 13:53 (Mon–Sun) and 17:53 (Mon–Sat). GitHub cron is UTC, so both the winter (UTC+1)
-# and the summer (UTC+2) variant are scheduled; tools/upload.py skips the variant that does not match.
+# Vienna 13:53 (Mon–Sun) and 17:53 (Mon–Sat). GitHub cron is UTC, so the winter (UTC+1) and the
+# summer (UTC+2) variant are both scheduled, one line each; tools/upload.py skips the one that does not match.
+# GitHub often starts cron runs late, so a production push to out/pending/ also starts a run that
+# sleeps until the slot time and then uploads on time. Duplicates are impossible (log + channel check).
 on:
   schedule:
-    - cron: "53 11,12 * * *"   # 13:53 Vienna (summer 11:53 UTC, winter 12:53 UTC)
-    - cron: "53 15,16 * * *"   # 17:53 Vienna (summer 15:53 UTC, winter 16:53 UTC); Sunday is skipped by the script
+    - cron: "53 11 * * *"     # 13:53 Vienna in summer
+    - cron: "53 12 * * *"     # 13:53 Vienna in winter
+    - cron: "53 15 * * 1-6"   # 17:53 Vienna in summer
+    - cron: "53 16 * * 1-6"   # 17:53 Vienna in winter
+  push:
+    branches: [main]
+    paths: ["out/pending/**"]
   workflow_dispatch:
     inputs:
       slot:
@@ -32,7 +39,7 @@ concurrency:
 jobs:
   upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +50,7 @@ jobs:
         env:
           ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
           SCHEDULE: ${{ github.event.schedule }}
+          EVENT: ${{ github.event_name }}
           TZ: Europe/Vienna
         run: |
           args="--slot ${{ inputs.slot || 'auto' }}"
