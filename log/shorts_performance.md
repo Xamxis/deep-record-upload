@@ -1,4 +1,34 @@
-# Video performance (snapshot 2026-12-06 ~13:00 Vienna)
+# Video performance
+
+## Snapshot 2026-12-09 ~23:00 Vienna (all 34 videos; Analytics lags ~2 days, "–" = no Analytics yet)
+Engaged = engaged views ÷ views ("viewed vs swiped", the Shorts feed's ranking signal). Subs = subscribers gained.
+
+| Date | Short | Length | Views | % viewed | Engaged | Subs | Notes |
+|---|---|---|---|---|---|---|---|
+| 12-07 | Nvidia's Jensen Huang: $11 Billion Lost in One Day? | 26 s | 1,005 | 93 % | 43 % | 1 | curve >100 % until 37 %, 61 % at the end |
+| 12-05 | Tesla + SpaceX Merger: A $3.5 Trillion Company? | 28 s | 1,001 | 97 % | 42 % | 1 | |
+| 12-08 | Tesla + SpaceX Merger Called Off: A $170 Billion Loss? | 27 s | 953 | – | – | – | follow-up of a winner, ~1.5 days |
+| 12-07 | TSMC Pledges Another $100 Billion for America? | 30 s | 684 | 78 % | 39 % | 0 | 50 % at the end |
+| 12-03 | Bad Bunny Spotify No. 1 5th time | 33 s | 348 | 43 % | 34 % | 0 | |
+| 12-02 | Warren Buffett dies at 96 | 35 s | 340 | 92 % | 29 % | 0 | |
+| 12-09 | GTA 6 Made $5 Billion in 12 Days? | 30 s | 291 | – | – | – | ~8 h online |
+| 12-06 | 2°C month came 8 years early (doc Short) | 26 s | 261 | 68 % | 35 % | 0 | |
+| 12-06 | Strongest El Niño since 1950 (doc Short) | 28 s | 254 | 62 % | 23 % | 0 | |
+| 11-22 | Two Riemann proofs in one day? | 43 s | 244 | 89 % | 30 % | 1 | |
+| 12-05 | 3,302 billionaires | 41 s | 136 | 43 % | 33 % | 0 | |
+| 12-06 | Earth passed 2°C for a whole month (doc Short) | 27 s | 122 | 43 % | 18 % | 0 | 100 % for 4 s, 50 % at 7 s (beat 2 explains) |
+| 12-04 | Léon Marchand world record | 35 s | 76 | 53 % | 27 % | 0 | niche sport |
+| 12-08 | NYT buys Letterboxd: $330 Million | 28 s | 44 | – | – | – | no face, small number, "buys" = no conflict |
+| 12-04 | Bitcoin crash $50k | 38 s | 13 | 81 % | 46 % | 0 | almost no impressions |
+
+Docs: Earth 2 °C (24:48) 35 views, **47 % viewed (11:34 avg)** vs 11–18 % for all earlier docs → new B3 structure works; traffic 24 subscribers / 4 related / 1 search → discovery problem.
+Channel: ~8 subscribers gained from all videos; winners are the only ones that bring subscribers.
+
+Patterns 2026-12-09: (1) famous face + $ number + loss/conflict = 684–1,005 views; (2) follow-up of a winner works; (3) engaged ratio ~40 % for winners vs 18–29 % for losers; (4) 5–10 s cliff whenever beat 2 explains; (5) upload hour irrelevant.
+
+---
+
+# Older snapshot 2026-12-06 ~13:00 Vienna
 Views/likes = YouTube Data API; % viewed = YouTube Analytics (2026-11-01..12-06; Analytics lags ~2 days, "–" = no data yet).
 Used for RUNBOOK section S and B3 (doc structure). Update this file when the rules are reviewed again.
 

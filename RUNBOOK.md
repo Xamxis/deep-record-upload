@@ -33,8 +33,17 @@ sh pipeline/setup.sh        # pip deps + voice model (~350 MB, ~1 min)
 ```
 Git commits: `git -c user.name="Deep Record Bot" -c user.email="noreply@anthropic.com" commit ...`, push with `git -c push.negotiate=true push`.
 
-## S. Short rules for EVERY Deep Record Short (daily, Sunday and extra doc) – updated 2026-12-06
+## S. Short rules for EVERY Deep Record Short (daily, Sunday and extra doc) – updated 2026-12-09
 These rules override anything else in this file that conflicts. They come from the channel's own data (27 Shorts, 2026-11-22 to 12-06, see `log/shorts_performance.md`) plus a web review of Shorts studies (Virlo 10.8k Shorts Oct 2026, quso 108k Shorts, vidIQ, 1of10, YouTube Shorts lead Todd Sherman).
+
+**Update 2026-12-09 – full analysis of all 34 videos (views, % viewed, engaged views, retention curves, subscribers, traffic; data in `log/shorts_performance.md`):**
+- **The 4 best videos of the channel all follow ONE formula: world-famous name + money number + a loss/conflict, 26–30 s, ~93–97 % viewed:** Jensen Huang "$11 Billion Lost in One Day?" 1,005 views (93 %, curve still 61 % at the very end), Tesla + SpaceX "$3.5 Trillion" 1,001 (97 %), "Tesla + SpaceX Merger Called Off: $170 Billion Loss?" 953 in ~1.5 days, TSMC "$100 Billion" 684 (78 %). Every Short since 12-05 that used a person/company everyone knows + a $ number did 300–1,000 views; everything else stayed under ~300.
+- **Losses, fights and reversals beat good news:** "lost $11 billion", "merger called off", "No. 1 for a record 5th time" > "buys an app" (NYT/Letterboxd: 44 views – the buyer is famous, but nobody has a face for it and the price is small) > technical records (2 °C, black holes, world records in niche sports: 70–120).
+- **Follow-ups of a winner work:** the Tesla+SpaceX follow-up (called off) got 953 – almost the same as the original. When a story we already covered successfully has major new news, a follow-up Short is allowed (hard rule 5) and is a strong choice.
+- **"Viewed vs swiped" (engaged views ÷ views) is the real ranking signal:** top Shorts ~42 % (Tesla 42 %, Huang 43 %, TSMC 39 %); weak ones 18–29 % (2 °C doc Short 18 %, El Niño 23 %, Buffett 29 %). The decision falls in the first 1–2 s = frame 1 + the first spoken words.
+- **The 5–10 s cliff is still the main leak:** the 2 °C doc Short held 100 % for 4 s, then fell to 50 % by 7 s (beat 2 = explanation). Huang never fell below 100 % before 37 % of the video (beat 2 = more drama). Beat 2 must raise the stakes, never explain.
+- **Subscribers:** 34 videos brought only ~8 subscribers; the Shorts with the most views also brought them (Tesla, Huang, Riemann 1 each). Views from the feed do not turn into subscribers by themselves → rule 10 (series + doc teasers).
+- Upload hour made no visible difference (14:00 and 18:00 winners and losers alike) – the topic decides.
 
 **Update 2026-12-06 – the first Short built exactly on these rules is the channel's best by far:**
 - **Tesla + SpaceX merger: 864 views and 13 likes in its first day** (27 s) – 2.5× the old record. Its structure is the template for every Short:
@@ -57,6 +66,13 @@ These rules override anything else in this file that conflicts. They come from t
 - Studies: for small channels, Shorts under ~30 s get the most views relative to similar Shorts; the 31–45 s band does clearly worse than 15–30 s. The decision to keep watching falls in the first ~2 s, and about half of viewers start with the sound off.
 
 **Rules:**
+0. **Topic score (mandatory, one video per day = pick the strongest of 5 candidates).** Give each candidate 0–2 points per line, pick the highest total (ties: the one with the bigger money number):
+   - **Face:** a person or brand that almost everyone in the US/Europe recognises in one second (Musk, Huang, Buffett, Swift, Bad Bunny, Apple, Nvidia, Tesla, GTA, Netflix = 2; known in one field only = 1; institutions/missions/data sets = 0).
+   - **Money/record number felt without context** ($ billions/trillions, "lost", "record", "Nth time", "in one day" = 2; percentage or count = 1; technical unit °C/km/light years = 0).
+   - **Conflict or reversal** (lost, crashed, called off, beat, sued, fired, vs, first ever = 2; big announcement = 1; neutral news/explainer = 0).
+   - **Talked about today** (top story or trending today = 2; covered = 1).
+   - **No background needed** (understandable in one sentence = 2; needs one clause of context = 1; needs history/cause chain = 0).
+   A candidate with less than 7 of 10 points should only be used if nothing better exists that day. Pure science/space stories rarely reach 7 – use them only with a world-famous anchor and a felt number.
 1. **Topic – famous beats niche.** Strongly prefer stories built around a name everyone recognises in one second: a world-famous person, company, brand, artist, athlete, country leader, or a famous thing (Bitcoin, Mars, Spotify, the Riemann hypothesis). It must be a story with tension: a record, a surprise, a reversal, a "first ever", a huge loss/gain. Niche science/space only if the hook number is understandable without any background – then name the famous anchor (NASA, Mars, Jupiter, the Sun) in the first sentence. Skip stories that need history to make sense, and stories whose point is a cause chain ("A said X, so B happened to C") – one cause, one effect at most.
    - **Strongest pattern (Tesla + SpaceX, Buffett, Bad Bunny):** famous name(s) + a number everyone feels without context: money ($ billion/trillion, %), a record count ("5th time", "No. 1"), a time span ("167 years", "in one day"). Two famous names meeting/colliding ("A + B = ?", "A vs B") is the best hook of all. Prefer these over technical units (°C, km, light years, data sizes) – if the story only has a technical number, translate it into money, a record or a time span where facts allow. Hard rule 2 still applies (war/tragedy only if REALLY important, then strictly neutral).
 2. **Hook (0–2 s), must also work with the sound off.**
@@ -98,14 +114,18 @@ These rules override anything else in this file that conflicts. They come from t
    - The description MUST contain the `Images: ...` line (output of `images.py credits`, it covers photos AND clips) directly before the `Sources:` line – this credit is required by the CC BY / CC BY-SA licenses.
    - If no fitting licensed photo/clip exists for a beat, leave that beat without `img`/`vid` (the old graphic background is used). Never skip the license check.
 9. **Self-check before hand-off** (fix and re-render if any fails): `ffprobe` length 25–35 s (max 38); `chk_0_*.png` first frame shows the number on a photo/clip of the famous subject; every content beat has a photo or clip, at least one beat is a clip if a licensed one exists; beat 2's first spoken words are not a date or history; the last spoken words are the loop question; daily Short has no `cta` beat; title starts with the name/keyword and uses the frame-1 number.
+10. **Build a returning audience (from 2026-12-10):**
+   - The `tag` pill and title may name a running theme when it fits ("Musk vs …", "Billion-dollar loss"), so viewers recognise the channel's format.
+   - When a story we already covered has major new news, a follow-up Short with the same famous name in title + frame 1 is preferred (see the Tesla+SpaceX follow-up).
+11. **Quality gate (one video a day – nothing weak goes online):** before hand-off watch the whole Short frame by frame at ~1 frame/2 s (`ffmpeg -i <mp4> -vf fps=0.5 <job>/q_%02d.png`, look at every image): no overflowing or cut text, no typo, no blurry/low-resolution photo filling the screen (min ~1000 px on the short side for full-screen photos), every beat visibly different from the previous one, captions in sync. Fix and re-render if anything fails.
 
-## A. Daily news Shorts (Mon–Sat, two per day, production task)
-Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~14:00, slot 2 at ~18:00 (Europe/Vienna). Each slot has its own production run (slot 1 ~10:00, slot 2 ~15:30) and its own upload run.
-- Slot 1 uses hand-off order `1`, slot 2 uses order `2` (file names `<DATE>_<order>_<slug>.*`, job dir `/home/claude/jobs/<DATE>-short<slot>/`).
-- Slot 2 must pick a **different story** than slot 1: `git pull` first and read today's line(s) in `log/topics.md`; never repeat today's topic or a close variant.
-- **Slot 2 skip rule (extra doc day, section E):** before anything else, `git pull` and read `log/extra_docs.md`. If it has a line for today with status `PLANNED` or `DONE`, do NOT make a slot-2 Short: stop quietly (no message). Only if there is no line for today, or today's line says `FAILED`, make slot 2 as usual.
-1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", science, tech, economy, space, health…). Pick ONE story following the hard rules and the style rules in section S (twist/tension, actively searched today, easy to explain with 2–4 numbers).
-2. Create `/home/claude/jobs/<DATE>-short/shorts_spec.py` modeled on `pipeline/example_shorts_spec.py`:
+## A. Daily news Short (Mon–Sat, ONE per day, production task ~10:00, online ~14:00)
+**Since 2026-12-10 (decision Timon): only ONE video per day, online at ~14:00 Europe/Vienna. There is no slot 2 and no 18:00 upload any more.** Quality over quantity: this run has the whole morning for one Short, so use the time for a better topic choice, better photos/clips and a stricter self-check, not for speed.
+- Hand-off order `1` (file names `<DATE>_1_<slug>.*`), job dir `/home/claude/jobs/<DATE>-short1/`.
+- **Wednesday skip rule (extra doc day, section E):** before anything else, `git pull` and read `log/extra_docs.md`. If it has a line for today with status `PLANNED` or `DONE`, the Wednesday extra doc replaces today's Short: stop quietly (no message). Only if there is no line for today, or today's line says `FAILED` AND nothing for today is in `out/pending/` yet, make the Short as usual.
+- **Monday:** Sunday's leftover doc Short (order 4) also goes online at 14:00; your Short is still order 1.
+1. Research: WebSearch for the most important world news of the last ~24 h (several searches: "news today", business, tech, markets, celebrities/entertainment, sports business, science, space…). **Write down 5 candidate stories, then score each one with section S rule 0 and pick the highest score** (write the scores into the commit message). Follow the hard rules and section S.
+2. Create `/home/claude/jobs/<DATE>-short1/shorts_spec.py` modeled on `pipeline/example_shorts_spec.py`:
    - `SHORTS = [dict(slug="<DATE>_<topic>", tag="CURIOSITY QUESTION · MAX ~32 CHARS", beats=[...])]`
    - beat visuals: `big` (big, cap) · `facts` (h, items[≤3 short lines], warn=True for red accent) · `quote` (q, who, where) · `photo` (cap, img). **No `cta` beat in daily Shorts** (section S rule 5).
    - Exactly 4 content beats following the arc in section S (beat 1 = `big` number on a photo, beat 2 = re-hook without background, beat 4 = status with `warn=True` ending with the loop question), total narration ~60–85 words → 25–35 s.
@@ -115,8 +135,8 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~14:00, slot 2
 3. Photos and clips: pick and download them with `pipeline/images.py` into `<job>/img/` (section S, rule 8), then add `img=` / `vid=` to the beats.
    Render: `WORK=<job> python3 pipeline/music.py && WORK=<job> python3 pipeline/shorts.py`
    Output: `<job>/shorts/Deep_Record_<slug>.mp4`. Look at the `chk_0_*.png` frames (Read tool) – fix overflow/typos and re-render if needed. Run the self-check (section S rule 9).
-4. Hand off to the upload task: see section C (type `short`, order = slot number).
-5. Append to `log/topics.md`: `- <DATE> short<slot>: <one-line topic> (<main numbers>)`. Commit + push.
+4. Hand off to the upload task: see section C (type `short`, order `1`).
+5. Append to `log/topics.md`: `- <DATE> short: <one-line topic> (<main numbers>)`. Commit + push.
 
 ## B. Sunday documentary + 3 Shorts (production task, ~8:00; upload at 14:00 by a separate run)
 1. Read `log/topics.md` (this week's lines) and research the week's news. Choose the topic by these criteria (decision Timon 2026-11-30), ALL of them should hold:
@@ -128,6 +148,7 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~14:00, slot 2
 3. Write `/home/claude/jobs/<DATE>-doc/script.py` modeled on `pipeline/example_doc_script.py` (shows every layout: cover, chapter, big, quote, facts, timeline, split, table, map, three, usmap, sources).
    - Length **10–30 minutes, chosen by the topic**: as long as the story has real, sourced substance, never padded (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats; 15 min ≈ 2,200 words / ~9–11 chapters / ~70 beats; 30 min ≈ 4,300 words / ~16 chapters / ~130 beats). Last chapter: "Fact Check"/sources beat. Research deep enough (step 2: 20–30 searches/fetches) to fill this length with facts, not padding.
    - **Doc structure from the channel's data (2026-12-06, see `log/shorts_performance.md`, section Docs).** All 4 docs so far are weak (1–43 views, only 11–18 % watched). Half of the viewers are gone by ~0:30 and ~75 % by ~1:00 (Mathocalypse, New World Order). In the 2°C doc the first minute was: number → title card → "In this documentary" list → chapter card "01" → "Who measured it" (methodology). That is exactly the part people leave in. The doc with the best watch time (New World Order, 5:35 average) was built around world-famous names (Trump, Putin, Xi). Doc views come from **YouTube search** and subscribers, almost none from our Shorts. So, like the Shorts:
+     - **Update 2026-12-09:** the first doc built on these rules (Earth 2 °C, 24:48) kept viewers **47 % of the film on average (11:34 min)** – 3–4× better than all earlier docs (11–18 %). The structure works; the problem is discovery: of its 35 views, 24 came from subscribers, 4 from "related video" and only 1 from YouTube search, and the 3 doc Shorts (~640 views together) sent almost nobody. So: choose doc topics that people actively SEARCH on YouTube (a famous name/brand/event as the keyword, checked with WebSearch for "<keyword> explained"/"what happened" and current trend coverage), put that exact keyword at the start of the title, in the thumbnail's BIG WORD, the first description sentence and the first 3 tags. Prefer the same face+money+conflict topics as the Shorts (rule S0) over abstract science/climate topics.
      - **First 60 seconds = Short structure:** beat 1 = `big` hook number (money, record or time span – section S rule 1) and a first spoken sentence ≤ 12 words with the famous name AND the surprise; beat 2 = re-hook (biggest consequence or a famous voice's `quote`); beat 3 = the central question of the film in one sentence + what the viewer will know at the end. Only THEN the `cover` title card (max ~5 s).
      - **Never in the first 60 s:** an "In this documentary" agenda list, a "note on what you will see"/disclaimer beat, methodology ("who measured it", data sources, baselines), dates as the first words, history. (The example script's intro beats 3–4 are an old pattern: do NOT copy them.) Sources and methods go into the chapters later and into the Fact Check.
      - **Chapter 1 starts with the most dramatic part** of the story (the conflict, the record, the famous people), not with background. Background comes in short doses later, each time answering a question the film has just asked.
@@ -153,25 +174,25 @@ Mon–Sat there are **two Shorts per day**: slot 1 goes online at ~14:00, slot 2
 8. Append to `log/topics.md`: `- <DATE> DOC: <topic>`. Commit + push.
 9. Do NOT upload in the production run. The Sunday upload run at ~14:00 publishes the doc first, then Shorts 2–3 with the doc link (Short 4: Monday ~14:00). Fallback only: if the production finishes after 14:05 and today's doc is not yet in `log/uploads.md`, do section D yourself right away.
 
-## E. Extra documentary for a really big topic (Mon–Sat check at ~12:00, max ONCE per week)
-A separate run checks Mon–Sat at ~12:00 whether a REALLY big topic is dominating the world right now. If yes, it makes a short documentary (max 10 min) + 3 Shorts about it, which go online at ~18:00 **instead of** the normal slot-2 Short. The 14:00 Short of that day stays. The Sunday documentary always happens as usual and does not count toward the limit.
-1. **Weekly limit:** `git pull`, read `log/extra_docs.md`. If there is already a line with status `PLANNED` or `DONE` dated in the current week (Monday–Sunday, Europe/Vienna), stop quietly. `FAILED` lines do not count.
-2. **The check (be strict – most days the answer is NO):** research the last 24–48 h (8–12 searches: world news, "trending now", Google Trends / most searched, BBC, Reuters, AP, Al Jazeera, DW, Guardian, NYT front pages). Say YES only if ALL of these hold:
+## E. Extra documentary for a really big topic (WEDNESDAY morning check only, decision Timon 2026-12-09)
+A separate run checks **only on Wednesday at ~7:30** whether a REALLY big topic is dominating the world right now. If yes, it makes a short documentary (**max 10 min**) + **ONE teaser Short** about it. Both go online at ~14:00 **instead of** Wednesday's normal Short. If no, nothing changes: the normal production run makes Wednesday's Short as usual. The Sunday documentary always happens as usual.
+1. `git pull`, read `log/extra_docs.md` and `log/topics.md`. If today already has a line, stop quietly.
+2. **The check (be strict – most Wednesdays the answer is NO):** research the last 24–48 h (8–12 searches: world news, "trending now", Google Trends / most searched, BBC, Reuters, AP, Al Jazeera, DW, Guardian, NYT front pages). Say YES only if ALL of these hold:
    - **dominating:** it is the lead or a top story at at least 3 major international outlets on different continents today;
    - **everyone talks about it:** clearly trending (top searches, huge discussion online), not just covered;
    - **long debated & world interest:** a topic that has been discussed for a long time (or will clearly be discussed for weeks/months) and matters to people in many countries;
    - **substance:** enough confirmed, sourced facts for a 5–10 minute documentary (two reputable sources per number, hard rule 3);
    - **new:** not already a DOC or EXTRA-DOC in `log/topics.md` (unless there is major new news), and allowed by the hard rules (war/tragedy only if really important, hard rule 2).
-   Normal "interesting news" is NOT enough – that is what the daily Shorts are for. If in doubt: NO. If NO: stop quietly (no message, no commit).
-3. **If YES – reserve the slot immediately** (so the 15:30 slot-2 run skips): append `- <DATE> PLANNED: <topic>` to `log/extra_docs.md`, commit + push right away.
+   Normal "interesting news" is NOT enough – that is what the daily Short is for. If in doubt: NO. If NO: stop quietly (no message, no commit).
+3. **If YES – reserve the day immediately** (so the ~10:00 Short production skips, section A): append `- <DATE> PLANNED: <topic>` to `log/extra_docs.md`, commit + push right away.
 4. Produce like section B, with these differences:
    - Job dir `/home/claude/jobs/<DATE>-extra/`. Research 12–20 searches/fetches.
-   - Length **5 to 10 minutes, never over 10:00** (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats). Same doc structure rules as B3 (first 60 s = Short structure, no agenda/disclaimer/methodology at the start, chapters open with a question, search title). Cold open, intro ≤ 40 s, a new question/reveal every 60–90 s, last chapter "Fact Check"/sources. If `make_doc.sh` reports > 10:00, trim and rebuild.
-   - Thumbnail as in B5. Three Shorts about this documentary exactly like B6 (same CTA card style, section S rules, real photos).
-   - Hand-off (section C) with orders **2 (doc, with thumbnail), 3, 4, 5 (Shorts with `{DOC_LINK}`)** – order 1 is the 14:00 Short. Doc `"drive_name": "<DATE> Extra-Doku - <Title>"`.
-   - Append `- <DATE> EXTRA-DOC: <topic> (<main numbers>)` to `log/topics.md`, change today's line in `log/extra_docs.md` to `- <DATE> DONE: <topic>`. Commit + push, check the raw URLs return 200. Do NOT upload: the 18:00 upload run publishes it.
-5. **Deadline / fallback:** the hand-off must be pushed by ~17:40. If the production fails or will clearly not be ready by then, change today's line to `- <DATE> FAILED: <topic> (<reason>)`, remove any partial files from `out/pending/`, and make the normal slot-2 Short yourself (section A, order 2) so 18:00 still has a video. Report the failure in one short German sentence.
-6. Finish (only on YES) with a short German message: which topic, why it qualified (the 3 outlets + trend evidence), doc length, the 3 Short titles, "geht um 18 Uhr online".
+   - Length **5 to 10 minutes, never over 10:00** (rough guide: 10 min ≈ 1,500 words / ~7 chapters / ~50 beats). Same doc structure rules as B3 (first 60 s = Short structure, no agenda/disclaimer/methodology at the start, chapters open with a question, search title, real photos/clips). If `make_doc.sh` reports > 10:00, trim and rebuild.
+   - Thumbnail as in B5. **One** teaser Short about this documentary exactly like B6 (CTA card style, section S rules, real photos/clips).
+   - Hand-off (section C) with orders **1 (doc, with thumbnail)** and **2 (teaser Short with `{DOC_LINK}`)**. Doc `"drive_name": "<DATE> Extra-Doku - <Title>"`.
+   - Append `- <DATE> EXTRA-DOC: <topic> (<main numbers>)` to `log/topics.md`, change today's line in `log/extra_docs.md` to `- <DATE> DONE: <topic>`. Commit + push, check the raw URLs return 200. Do NOT upload: the 14:00 upload run publishes it.
+5. **Deadline / fallback:** the hand-off must be pushed by ~13:40. If the production fails or will clearly not be ready by ~12:30, change today's line to `- <DATE> FAILED: <topic> (<reason>)`, remove any partial files from `out/pending/`, and make the normal daily Short yourself (section A, order 1) so 14:00 still has a video. Report the failure in one short German sentence.
+6. Finish (only on YES) with a short German message: which topic, why it qualified (the 3 outlets + trend evidence), doc length, the teaser Short's title, "geht um 14 Uhr online".
 
 ## C. Hand-off format (production → upload)
 Copy files to `out/pending/` in the repo:
@@ -182,20 +203,21 @@ Copy files to `out/pending/` in the repo:
  "tags": ["...", "..."], "thumbnail": null, "drive_name": "<DATE> Short - <Topic>"}
 ```
 Doc: `"type": "doc"`, `"thumbnail": "<file>.png"`, `"drive_name": "<DATE> Doku - <Title>"`. Titles ≤ 100 chars, Shorts titles end with `#shorts`.
-Descriptions: Shorts follow section S (2–3 sentences); docs 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + `Images:` line (photo/clip credits) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday and extra doc, section E): they must be about that same day's documentary. Description starts with these two lines:
+Descriptions: Shorts follow section S (2–3 sentences); docs 2–4 sentences of what the video covers + (doc: chapter timestamps `0:00 Intro` etc. computed from beat durations in `<job>/audio/durations.json` with the same pad rule as mixaudio.py) + `Images:` line (photo/clip credits) + Sources line + `💬 <viewer question>? Tell us in the comments.` line + 3–6 hashtags. Shorts of the doc (Sunday and the Wednesday extra doc teaser, section E): they must be about that same day's documentary. Description starts with these two lines:
 `▶ WATCH THE FULL DOCUMENTARY: <doc title>` then `{DOC_LINK}` on its own line, and repeat `▶ Full documentary: {DOC_LINK}` after the summary text.
 Upload order is strict: the doc (order 1) first, then replace every `{DOC_LINK}` with `https://www.youtube.com/watch?v=<doc video id>`. If the doc upload fails, do NOT upload its Shorts; keep them in pending and report.
 Commit + push. Then verify each raw URL returns 200:
 `curl -sI https://raw.githubusercontent.com/Xamxis/deep-record-upload/main/out/pending/<file> | head -1`
 
-## D. Upload task (Mon–Sat ~14:00 and ~18:00; Sunday ~14:00)
-- Sunday ~14:00: doc (order 1) + Shorts order 2–3 only. Sunday's Short order 4 stays in `out/pending/` and goes online Monday ~14:00 together with Monday's slot-1 Short ({DOC_LINK} = the Sunday doc's link from `log/uploads.md`).
-1. `git pull`. Upload every pending .json for today that is not yet in `log/uploads.md` (the 14:00 run normally finds slot 1, the 18:00 run slot 2 – or, on an extra doc day, the extra doc package order 2–5, section E). If there is none: report "nothing pending" via SendUserMessage only if it is a production day (production failed), else stop.
-   - **18:00 run on an extra doc day:** if `log/extra_docs.md` has today's line with `PLANNED` and nothing is pending yet, the extra production is still working: `git pull` every 5 minutes for up to 45 minutes. When the package appears (line becomes `DONE`), upload the doc (order 2) first, then the 3 Shorts with its link (same rules as Sunday). If the line becomes `FAILED`, upload the slot-2 Short instead. If still nothing after 45 minutes, report that the extra doc production failed.
+## D. Upload task (Mon–Sat ~14:00; Sunday ~14:00) – one upload run per day since 2026-12-10
+- Mon–Sat ~14:00: today's Short (order 1). **Monday** additionally: Sunday's leftover doc Short (order 4, `{DOC_LINK}` = the Sunday doc's link from `log/uploads.md`). **Wednesday extra doc day** (section E): the doc (order 1) first, then the teaser Short (order 2) with the doc link – same rules as Sunday.
+- Sunday ~14:00: doc (order 1) + Shorts order 2–3 only. Sunday's Short order 4 stays in `out/pending/` and goes online Monday ~14:00.
+1. `git pull`. Upload every pending .json for today (and on Monday the Sunday order-4 Short) that is not yet in `log/uploads.md`. If there is none: report "nothing pending" in a short German message (production failed).
+   - **Wednesday with `PLANNED` in `log/extra_docs.md` and nothing pending yet:** the extra production is still working: `git pull` every 5 minutes for up to 45 minutes. When the package appears (line becomes `DONE`), upload the doc (order 1) first, then the teaser with its link. If the line becomes `FAILED`, upload the normal Short the run made instead. If still nothing after 45 minutes, report that the extra doc production failed.
 2. Process files sorted by order. For each (Zapier MCP; always `inspect_zapier_actions` first):
    - **YouTube** `youtube_upload_video` (selected_api `YouTubeV4CLIAPI`, action `upload_video`): title, description (replace `{DOC_LINK}` with the doc's `play_url` from this run), `video` = raw URL, `thumbnail` = raw URL of png if any, `privacy_status` "public", tags, `made_for_kids` "false", `default_language` "en", `default_audio_language` "en", `category_id` "27" (Education), `notify_subscribers` "true".
    - **Drive archive** `google_drive_upload_file` (selected_api `GoogleDriveCLIAPI`, action `file`): `file` = raw URL, `folder` = `1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf` (folder "Deep Record Videos"), `new_name` = drive_name **without** ".mp4" (Drive adds the extension).
    - If an upload fails: retry once; on second failure keep the files in pending and report.
 3. Append `- <DATE> <type>: <title> → <play_url>` to `log/uploads.md`, `git rm` the uploaded files from `out/pending/`, commit + push.
 4. Send the user a short German message (SendUserMessage): what went online + YouTube links + Drive folder link https://drive.google.com/drive/folders/1PAggLXy-wyepWDWe1ebNPQLkru2xPNzf
-   - After the Sunday upload and after an extra doc upload (section E), the German message must also remind the user to set the documentary as "Related video" ("Ähnliches Video") on each of the 3 Shorts in YouTube Studio (list the 3 Shorts links + the doc link). This cannot be done through Zapier.
+   - After the Sunday upload, the Monday upload of Short 4 and after an extra doc upload (section E), the German message must also remind the user to set the documentary as "Related video" ("Ähnliches Video") on each doc Short in YouTube Studio (list the Shorts links + the doc link). This cannot be done through Zapier.
