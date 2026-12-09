@@ -15,7 +15,7 @@ R.W, R.H = W, H
 SR = 24000
 LEAD = 0.08         # seconds of silence before the first word (voice audible after <= 0.1 s, retention rule)
 SILENT_HOLD = 1.0   # seconds a beat with empty narration (CTA card) stays on screen
-END_TAIL = 0.25     # seconds after the last word before the video ends/loops (was 0.6; short = clean loop)
+END_TAIL = 0.6      # seconds after the spoken outro before the video ends (2026-12-09: outro instead of loop ending)
 
 CTA_TITLE = SPEC.CTA_TITLE
 CTA_KICKER = getattr(SPEC, 'CTA_KICKER', 'FULL DOCUMENTARY')
@@ -195,8 +195,8 @@ def main():
         voice = np.pad(voice, (0, max(0, int(total * SR) - len(voice))))[:int(total * SR)]
         music, _ = sf.read(WORK + '/music.wav', dtype='float32')
         m = music[si * 40 * SR: si * 40 * SR + len(voice)].copy()
-        # loop rule: no slow fade-in/out (a fade-out tells viewers 'it is over' and breaks the loop)
-        fi, fo = int(0.15 * SR), int(0.3 * SR)
+        # short fade-in, music fades out under the outro card
+        fi, fo = int(0.15 * SR), int(0.6 * SR)
         m[:fi] *= np.linspace(0, 1, fi); m[-fo:] *= np.linspace(1, 0, fo)
         voice = VOICE.studio(voice)
         voice *= 0.95 / np.max(np.abs(voice))
