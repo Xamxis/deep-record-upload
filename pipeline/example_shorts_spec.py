@@ -1,3 +1,7 @@
+# Charts (since 2026-12-09, RUNBOOK S12): max ONE beat per Short of k="bars"/"line"/"pie"/"compare" with note= and src=, e.g.
+#   (dict(k="bars", h="Lost in one day", items=[("Jensen Huang", 11.2, "$11.2B", "huang"), ("Elon Musk", 4.1, "$4.1B")], hl=0,
+#         note="Huang lost more than the next two together.", src="Forbes"), "Huang lost eleven billion. Musk lost four.")
+# Labels/items appear when their keyword is spoken - write labels with words/numbers the narration really says.
 # Short rules: RUNBOOK section S (updated 2026-12-05). In short: famous name + one huge number on a photo in beat 1,
 # first sentence <= 10 words with the surprise, beat 2 = re-hook (never starts with a date/history), 4 content beats,
 # 25-35 s (~60-85 words), last sentence of beat 4 = short loop question answered by the opening number.

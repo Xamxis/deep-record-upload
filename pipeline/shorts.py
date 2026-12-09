@@ -38,6 +38,7 @@ def header_layer(tag):
 
 # ---------------- photos + video clips (pipeline/images.py, pipeline/media.py) ----------------
 import media as M
+import charts as C
 
 def with_header(fr, hdr):
     a = hdr[..., 3:4] / 255.0
@@ -68,10 +69,14 @@ def background(seed, tag):
     img = Image.alpha_composite(img, lay)
     return np.array(img.convert('RGB'))
 
-def layout(v, dur):
+def layout(v, dur, say=None):
     E = []
     k = v['k']
-    sp = lambda i, n: 0.4 + i * min(2.2, dur * 0.5 / max(n, 1))
+    if k in C.KINDS:
+        return C.layout(v, dur, say)
+    sp0 = lambda i, n: 0.4 + i * min(2.2, dur * 0.5 / max(n, 1))
+    _sync = dict(enumerate(C.synced(v['items'], say, sp0, dur))) if (say and k == 'facts') else {}
+    sp = lambda i, n: _sync.get(i, sp0(i, n))
     if k == 'big':
         f = R.fit_font(v['big'], 'black', 300, 940)
         el, h = text_el(v['big'], f, AMBER, W / 2, 560, 0.15, align='center'); E.append(el)
@@ -202,7 +207,9 @@ def main():
         # video
         base = background(si * 11 + 4, S['tag'])
         hdr = header_layer(S['tag'])
-        layouts = [layout(v, e - s) for (v, _), (s, e) in zip(S['beats'], beat_times)]
+        # speech sync: labels/items/bars appear when their keyword is spoken (caption timing, relative to the beat)
+        says = [C.words_from_caps([c for c in caps if s <= c[1] < e], s) for (s, e) in beat_times]
+        layouts = [layout(v, e - s, say) for (v, _), (s, e), say in zip(S['beats'], beat_times, says)]
         def load_photo(bi, v):
             path = M.resolve(WORK, v)
             if not path: return None

@@ -238,10 +238,19 @@ def draw_us(hl):
     return base.resize((UW, UH), Image.LANCZOS), hi.resize((UW, UH), Image.LANCZOS)
 
 # ---------- layouts ----------
-def layout(v, dur):
+def layout(v, dur, say=None):
     k = v['k']
     E = []
-    spread = lambda i, n: 0.5 + i * min(3.2, (dur * 0.55) / max(n, 1))
+    if k in ('bars', 'line', 'pie', 'compare'):
+        import charts
+        return charts.layout(v, dur, say)
+    spread0 = lambda i, n: 0.5 + i * min(3.2, (dur * 0.55) / max(n, 1))
+    _sync = {}
+    if say and k in ('facts', 'timeline', 'table'):
+        import charts
+        texts = v['items'] if k == 'facts' else [f'{a} {b}' for a, b, *_ in (v['pts'] if k == 'timeline' else v['rows'])]
+        _sync = dict(enumerate(charts.synced(texts, say, spread0, dur)))
+    spread = lambda i, n: _sync.get(i, spread0(i, n))
     if k == 'cover':
         f = fit_font(v['title'], 'black', 150, 1700)
         el, h = text_el(v['title'], f, WHITE, W / 2, 380, 0.3, align='center')
@@ -393,10 +402,16 @@ def ease(t):
 def compose(base, E, t, out_alpha=1.0):
     fr = base.astype(np.float32)
     for e in E:
-        p = ease((t - e.at) / 0.55)
+        gr = getattr(e, 'grow', None)
+        p = (1.0 if t >= e.at else 0.0) if gr else ease((t - e.at) / 0.55)
         if p <= 0:
             continue
         a = e.arr[..., 3:4] / 255.0 * p * out_alpha
+        if gr:
+            import charts
+            m = charts.reveal(e, t)
+            if m is not None:
+                a = a * m
         y = e.y + int(round((1 - p) * e.rise))
         h, w = e.arr.shape[:2]
         y0, y1, x0, x1 = max(y, 0), min(y + h, H), max(e.x, 0), min(e.x + w, W)
@@ -411,7 +426,8 @@ def flatten(E, t):
     """Elements at time t as one premultiplied layer (color, alpha) -> fast per-frame blend over moving media."""
     C = np.zeros((H, W, 3), np.float32); A = np.zeros((H, W, 1), np.float32)
     for e in E:
-        p = ease((t - e.at) / 0.55)
+        gr = getattr(e, 'grow', None)
+        p = (1.0 if t >= e.at else 0.0) if gr else ease((t - e.at) / 0.55)
         if p <= 0:
             continue
         y = e.y + int(round((1 - p) * e.rise)); h, w = e.arr.shape[:2]
@@ -420,6 +436,11 @@ def flatten(E, t):
             continue
         sub = e.arr[y0 - y:y1 - y, x0 - e.x:x1 - e.x]
         a = sub[..., 3:4] / 255.0 * p
+        if gr:
+            import charts
+            m = charts.reveal(e, t)
+            if m is not None:
+                a = a * m[y0 - y:y1 - y, x0 - e.x:x1 - e.x]
         C[y0:y1, x0:x1] = C[y0:y1, x0:x1] * (1 - a) + sub[..., :3] * a
         A[y0:y1, x0:x1] = A[y0:y1, x0:x1] * (1 - a) + a
     return C, A
@@ -437,7 +458,8 @@ def load_media(i, v):
 
 def render_beat(i, b, dur, out, sample_times=None, cofs=0.0, clen=None):
     base, (bx, bw, by) = background(b['ch'])
-    E = layout(b['v'], dur)
+    import charts
+    E = layout(b['v'], dur, charts.words_from_text(b.get('t', ''), dur))
     med = load_media(i, b['v'])
     if med is not None:
         ov = [header_layer(b['ch'])]           # header + credit never fade: blended into the background
@@ -448,7 +470,7 @@ def render_beat(i, b, dur, out, sample_times=None, cofs=0.0, clen=None):
             ov.append(El(cr, W - 70 - 900, 982, -1.0, rise=0))
         return render_media_beat(i, b, dur, out, med, E, flatten(ov, 1.0), (bx, bw, by), sample_times, cofs, clen)
     nf = int(round(dur * FPS))
-    settle = max(e.at for e in E) + 0.6
+    settle = max(e.at + getattr(e, 'gdur', 0) for e in E) + 0.6
     fade = 0.3
     if sample_times is not None:
         for st in sample_times:
@@ -484,7 +506,7 @@ def render_beat(i, b, dur, out, sample_times=None, cofs=0.0, clen=None):
 def render_media_beat(i, b, dur, out, med, E, ov, bar, sample_times, cofs, clen):
     bx, bw, by = bar
     nf = int(round(dur * FPS))
-    settle = max([e.at for e in E] + [0]) + 0.6
+    settle = max([e.at + getattr(e, 'gdur', 0) for e in E] + [0]) + 0.6
     oC, oA = ov
     bgf = lambda t: med.frame(t, dur) * (1 - oA) + oC
     fade = 0.3
