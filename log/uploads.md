@@ -31,3 +31,4 @@
 - 2026-12-08 short: Tesla + SpaceX Merger Called Off: A $170 Billion Loss? #shorts → https://www.youtube.com/watch?v=Nb9NAN-KZwo
 - 2026-12-08 short: New York Times Buys Letterboxd: A $330 Million Movie App? #shorts → https://www.youtube.com/watch?v=72R7_bOggNM
 - 2026-12-09 short: GTA 6 Made $5 Billion in 12 Days? #shorts → https://www.youtube.com/watch?v=5RqF70aey8g
+- 2026-12-10 short: Jensen Huang's Salary Cut to $1: Nvidia's Boss Pays the Price? #shorts → https://www.youtube.com/watch?v=fS5hcmuo9ms
