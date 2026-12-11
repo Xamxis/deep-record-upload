@@ -33,3 +33,4 @@
 - 2026-12-09 short: GTA 6 Made $5 Billion in 12 Days? #shorts → https://www.youtube.com/watch?v=5RqF70aey8g
 - 2026-12-10 short: Jensen Huang's Salary Cut to $1: Nvidia's Boss Pays the Price? #shorts → https://www.youtube.com/watch?v=fS5hcmuo9ms
 - 2026-12-10 short: NASA's Roman Telescope: 300 Million Stars in One Image? #shorts → https://www.youtube.com/watch?v=AxhvX1MmmyU
+- 2026-12-11 short: Dow Crashes 1,587 Points: Is the Fed Hike to Blame? #shorts → https://www.youtube.com/watch?v=AutPpG0-vC0
