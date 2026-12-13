@@ -35,3 +35,6 @@
 - 2026-12-10 short: NASA's Roman Telescope: 300 Million Stars in One Image? #shorts → https://www.youtube.com/watch?v=AxhvX1MmmyU
 - 2026-12-11 short: Dow Crashes 1,587 Points: Is the Fed Hike to Blame? #shorts → https://www.youtube.com/watch?v=AutPpG0-vC0
 - 2026-12-12 short: OpenAI Misses Target by 42%: Is Altman's AI Boom Slowing? #shorts → https://www.youtube.com/watch?v=Pni5IlqO8SY
+- 2026-12-13 doc: AI Bubble Bursting? Inside the Week Nvidia, OpenAI and Oracle Shook Wall Street → https://www.youtube.com/watch?v=F6saY6n5FVo
+- 2026-12-13 short: Nvidia + OpenAI: $1 Trillion Gone in 45 Minutes? #shorts → https://www.youtube.com/watch?v=eWZ89tUnxfQ
+- 2026-12-13 short: Oracle Stock Down 61%: Spending More Than It Earns? #shorts → https://www.youtube.com/watch?v=-4SA9XKpVuw
