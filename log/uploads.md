@@ -41,3 +41,4 @@
 - 2026-12-14 short: Michael Saylor's Bitcoin Bet: $24 Billion Underwater? #shorts → https://www.youtube.com/watch?v=1hW43AZyQWc
 - 2026-12-14 short: Big Tech's $800 Billion AI Spending: A Bubble? #shorts → https://www.youtube.com/watch?v=k47057emoNE
 - 2026-12-15 short: Avengers: Doomsday: A $400 Million Record Opening? #shorts → https://www.youtube.com/watch?v=j3VzK58GnwA
+- 2026-12-16 short: Oracle Must Refund $13.3 Billion: A Chip-Rule Shock? #shorts → https://www.youtube.com/watch?v=235ESjUkv80
