@@ -43,3 +43,6 @@
 - 2026-12-15 short: Avengers: Doomsday: A $400 Million Record Opening? #shorts → https://www.youtube.com/watch?v=j3VzK58GnwA
 - 2026-12-16 short: Oracle Must Refund $13.3 Billion: A Chip-Rule Shock? #shorts → https://www.youtube.com/watch?v=235ESjUkv80
 - 2026-12-18 short: Avengers: Doomsday: $72M Record Night, Marvel's Worst Score? #shorts → https://www.youtube.com/watch?v=WyhE64U-arU
+- 2026-12-20 doc: Strait of Hormuz Explained: Why Is the World's Key Oil Route Still Closed? → https://www.youtube.com/watch?v=UN5WDRsWLBs
+- 2026-12-20 short: Strait of Hormuz: 20 Million Barrels a Day Stuck? #shorts → https://www.youtube.com/watch?v=IqqY0UvpLaQ
+- 2026-12-20 short: Oil at $126: Strait of Hormuz Closure Not Even a Record? #shorts → https://www.youtube.com/watch?v=EMsPMsvwC3k
