@@ -46,3 +46,5 @@
 - 2026-12-20 doc: Strait of Hormuz Explained: Why Is the World's Key Oil Route Still Closed? → https://www.youtube.com/watch?v=UN5WDRsWLBs
 - 2026-12-20 short: Strait of Hormuz: 20 Million Barrels a Day Stuck? #shorts → https://www.youtube.com/watch?v=IqqY0UvpLaQ
 - 2026-12-20 short: Oil at $126: Strait of Hormuz Closure Not Even a Record? #shorts → https://www.youtube.com/watch?v=EMsPMsvwC3k
+- 2026-12-20 short: Strait of Hormuz Insurance: Up to 12.5% of a Ship, $12 Million per Trip? #shorts → https://www.youtube.com/watch?v=Eck_QtAH2Kw
+- 2026-12-21 short: Avengers: Doomsday Record: $365 Million in Three Days? #shorts → https://www.youtube.com/watch?v=IUEh3lPebGg
