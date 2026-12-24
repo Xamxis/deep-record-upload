@@ -50,3 +50,4 @@
 - 2026-12-21 short: Avengers: Doomsday Record: $365 Million in Three Days? #shorts → https://www.youtube.com/watch?v=IUEh3lPebGg
 - 2026-12-22 short: Elon Musk Gifts SpaceX Stock to 9.2M Kids: $2.8 Billion? #shorts → https://www.youtube.com/watch?v=yVfmjqgU7rE
 - 2026-12-23 short: SpaceX Catches an Entire Rocket: 100% Recovered? #shorts → https://www.youtube.com/watch?v=Z-h99BEcP3I
+- 2026-12-24 short: Nvidia + SpaceX: A $250 Billion Chip Order? #shorts → https://www.youtube.com/watch?v=w76oqHhJe_0
