@@ -52,3 +52,4 @@
 - 2026-12-23 short: SpaceX Catches an Entire Rocket: 100% Recovered? #shorts → https://www.youtube.com/watch?v=Z-h99BEcP3I
 - 2026-12-24 short: Nvidia + SpaceX: A $250 Billion Chip Order? #shorts → https://www.youtube.com/watch?v=w76oqHhJe_0
 - 2026-12-25 short: Mariah Carey Leads a Record 29 Christmas Songs on the Hot 100? #shorts → https://www.youtube.com/watch?v=o7CqxzA1XEw
+- 2026-12-26 short: Trump vs Congress: Nvidia China Chip Bill Passed 331–0? #shorts → https://www.youtube.com/watch?v=Y3PX4czSAyQ
