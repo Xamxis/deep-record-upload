@@ -53,3 +53,6 @@
 - 2026-12-24 short: Nvidia + SpaceX: A $250 Billion Chip Order? #shorts → https://www.youtube.com/watch?v=w76oqHhJe_0
 - 2026-12-25 short: Mariah Carey Leads a Record 29 Christmas Songs on the Hot 100? #shorts → https://www.youtube.com/watch?v=o7CqxzA1XEw
 - 2026-12-26 short: Trump vs Congress: Nvidia China Chip Bill Passed 331–0? #shorts → https://www.youtube.com/watch?v=Y3PX4czSAyQ
+- 2026-12-27 doc (late log entry, found on YouTube): Nvidia's China Chip Ban Explained: Will the New US Law Start a Chip War? → https://www.youtube.com/watch?v=ybeP-lv-lF4
+- 2026-12-27 short: Nvidia Loses a Third of China's AI Chip Market to Huawei? #shorts → https://www.youtube.com/watch?v=2kSeqtUkRk4
+- 2026-12-28 short: Jumanji: Open World Breaks a Christmas Day Record: $25.8 Million? #shorts → https://www.youtube.com/watch?v=Y8yTwUB0hwI
