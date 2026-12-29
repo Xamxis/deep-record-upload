@@ -56,3 +56,4 @@
 - 2026-12-27 doc (late log entry, found on YouTube): Nvidia's China Chip Ban Explained: Will the New US Law Start a Chip War? → https://www.youtube.com/watch?v=ybeP-lv-lF4
 - 2026-12-27 short: Nvidia Loses a Third of China's AI Chip Market to Huawei? #shorts → https://www.youtube.com/watch?v=2kSeqtUkRk4
 - 2026-12-28 short: Jumanji: Open World Breaks a Christmas Day Record: $25.8 Million? #shorts → https://www.youtube.com/watch?v=Y8yTwUB0hwI
+- 2026-12-29 short: Bing Crosby Is No. 1 Again After 68 Years: A Chart Record? #shorts → https://www.youtube.com/watch?v=OST-haCmnK0
