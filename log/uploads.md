@@ -57,3 +57,5 @@
 - 2026-12-27 short: Nvidia Loses a Third of China's AI Chip Market to Huawei? #shorts → https://www.youtube.com/watch?v=2kSeqtUkRk4
 - 2026-12-28 short: Jumanji: Open World Breaks a Christmas Day Record: $25.8 Million? #shorts → https://www.youtube.com/watch?v=Y8yTwUB0hwI
 - 2026-12-29 short: Bing Crosby Is No. 1 Again After 68 Years: A Chart Record? #shorts → https://www.youtube.com/watch?v=OST-haCmnK0
+- 2026-12-30 doc: US Strike on Cuba: What Happened, Why, and What Comes Next? → https://www.youtube.com/watch?v=9FV8lViKRt8
+- 2026-12-30 short: US Strike on Cuba: 32 Bombs on Havana, What Next? #shorts → https://www.youtube.com/watch?v=r41hdmIL5CM
