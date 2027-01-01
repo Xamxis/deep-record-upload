@@ -60,3 +60,4 @@
 - 2026-12-30 doc: US Strike on Cuba: What Happened, Why, and What Comes Next? → https://www.youtube.com/watch?v=9FV8lViKRt8
 - 2026-12-30 short: US Strike on Cuba: 32 Bombs on Havana, What Next? #shorts → https://www.youtube.com/watch?v=r41hdmIL5CM
 - 2026-12-31 short: Bitcoin Falls 44% in 2026: First Two Losing Years Ever? #shorts → https://www.youtube.com/watch?v=QnkBkgjWcE4
+- 2027-01-01 short: Apple vs Nvidia: $1 Trillion Gained, $1 Trillion Lost? #shorts → https://www.youtube.com/watch?v=vP6_tDE0jbE
